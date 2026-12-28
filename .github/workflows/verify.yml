@@ -34,6 +34,7 @@ jobs:
           npm run benchmark
           git diff --exit-code -- validation/results.json validation/challenge-results.json
           python tests/reference_test.py
+          python tests/aggregate_test.py
           python train_exposure.py --check
           python train_uncertainty.py --check
           python external_concentration.py --self-test

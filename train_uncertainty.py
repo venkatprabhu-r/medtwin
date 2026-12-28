@@ -146,8 +146,14 @@ def check(saved, computed, location="root"):
         assert set(computed) == set(saved), location
         for key in computed:
             check(saved[key], computed[key], f"{location}.{key}")
+    elif isinstance(computed, list):
+        # Bootstrap endpoints are floats too. Compare each component using the
+        # same tolerance as scalar outputs across BLAS and NumPy builds.
+        assert isinstance(saved, list) and len(saved) == len(computed), location
+        for i, (left, right) in enumerate(zip(saved, computed, strict=True)):
+            check(left, right, f"{location}[{i}]")
     elif isinstance(computed, float):
-        assert math.isclose(saved, computed, rel_tol=0, abs_tol=1e-9), location
+        assert math.isclose(saved, computed, rel_tol=0, abs_tol=1e-9), (location, saved, computed)
     else:
         assert saved == computed, location
 
