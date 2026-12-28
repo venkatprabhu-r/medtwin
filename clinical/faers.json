@@ -1,0 +1,354 @@
+{
+  "name": "FDA adverse event report classification",
+  "source": "https://open.fda.gov/apis/drug/event/",
+  "limits": "https://www.fda.gov/drugs/cder-conversations/understanding-cders-postmarket-safety-surveillance-programs-and-public-data",
+  "unit": "Submitted safety report, not a unique patient or prescription",
+  "task": "Classify whether a submitted report mentions the selected reaction terms.",
+  "flow": {
+    "raw": 59244,
+    "missingId": 0,
+    "missingVersion": 0,
+    "duplicateRows": 0,
+    "unique": 59244,
+    "invalidDates": 0,
+    "laterYearUpdate": 4706,
+    "noDrugEntries": 0,
+    "noSuspectedTarget": 28267,
+    "multipleSuspectedTargets": 144,
+    "missingReaction": 0,
+    "eligible": 26127,
+    "train": 15299,
+    "test": 10828
+  },
+  "mentions": {
+    "2024": {
+      "apixaban": 13724,
+      "warfarin": 911,
+      "dabigatran": 664
+    },
+    "2025": {
+      "apixaban": 9583,
+      "warfarin": 727,
+      "dabigatran": 518
+    }
+  },
+  "indications": {
+    "2024": {
+      "af": 2819,
+      "vte": 895,
+      "unknown": 9723,
+      "other": 1892
+    },
+    "2025": {
+      "af": 2465,
+      "vte": 814,
+      "unknown": 5769,
+      "other": 1800
+    }
+  },
+  "missing": {
+    "2024": {
+      "age": 2231,
+      "sex": 1335
+    },
+    "2025": {
+      "age": 2299,
+      "sex": 1749
+    }
+  },
+  "outcomes": [
+    {
+      "id": "gi",
+      "label": "Gastrointestinal bleeding",
+      "trainN": 15299,
+      "trainPos": 713,
+      "testN": 10828,
+      "testPos": 645,
+      "terms": [
+        "DUODENAL ULCER HAEMORRHAGE",
+        "GASTRIC HAEMORRHAGE",
+        "GASTRIC ULCER HAEMORRHAGE",
+        "GASTROINTESTINAL HAEMORRHAGE",
+        "GASTROINTESTINAL ULCER HAEMORRHAGE",
+        "INTESTINAL HAEMORRHAGE",
+        "LOWER GASTROINTESTINAL HAEMORRHAGE",
+        "RECTAL HAEMORRHAGE",
+        "UPPER GASTROINTESTINAL HAEMORRHAGE"
+      ],
+      "aucCI": [
+        0.703625936255601,
+        0.7452599608856374
+      ],
+      "deltaBrierCI": [
+        -0.003871783653267288,
+        -0.0023622450426575015
+      ],
+      "auc": 0.7248460917154065,
+      "ap": 0.18013444120254118,
+      "brier": 0.05306787408761544,
+      "baseAp": 0.059567787218322864,
+      "baseAuc": 0.5,
+      "baseBrier": 0.056187516565116544,
+      "drugAuc": 0.5788348417753559,
+      "drugBrier": 0.055402950791676196,
+      "deltaBrier": -0.003119642477501107,
+      "status": "evaluated"
+    },
+    {
+      "id": "intracranial",
+      "label": "Intracranial bleeding",
+      "trainN": 15299,
+      "trainPos": 447,
+      "testN": 10828,
+      "testPos": 426,
+      "terms": [
+        "CEREBRAL HAEMORRHAGE",
+        "HAEMORRHAGIC STROKE",
+        "INTRACEREBRAL HAEMORRHAGE",
+        "INTRACRANIAL HAEMORRHAGE",
+        "INTRAVENTRICULAR HAEMORRHAGE",
+        "SUBARACHNOID HAEMORRHAGE",
+        "SUBDURAL HAEMATOMA",
+        "SUBDURAL HAEMORRHAGE"
+      ],
+      "aucCI": [
+        0.6550276707882532,
+        0.7055711239248668
+      ],
+      "deltaBrierCI": [
+        -0.0008998802078576586,
+        -0.0003003287633698692
+      ],
+      "auc": 0.6811585077986989,
+      "ap": 0.07656503549215686,
+      "brier": 0.03730207388303851,
+      "baseAp": 0.0393424455116365,
+      "baseAuc": 0.5,
+      "baseBrier": 0.03789713007202731,
+      "drugAuc": 0.5260840502864653,
+      "drugBrier": 0.03795334815562157,
+      "deltaBrier": -0.0005950561889888004,
+      "status": "evaluated"
+    },
+    {
+      "id": "aki",
+      "label": "Acute kidney injury",
+      "trainN": 15299,
+      "trainPos": 150,
+      "testN": 10828,
+      "testPos": 147,
+      "terms": [
+        "ACUTE KIDNEY INJURY"
+      ],
+      "aucCI": [
+        0.7019448095620509,
+        0.7741586116884633
+      ],
+      "deltaBrierCI": [
+        -0.0001839846463693598,
+        5.408680448566011e-05
+      ],
+      "auc": 0.7391037680871431,
+      "ap": 0.03360254751444554,
+      "brier": 0.01334839435111868,
+      "baseAp": 0.013575914296268933,
+      "baseAuc": 0.5,
+      "baseBrier": 0.013405831942492483,
+      "drugAuc": 0.5583909249497009,
+      "drugBrier": 0.013382617384655614,
+      "deltaBrier": -5.743759137380282e-05,
+      "status": "evaluated"
+    }
+  ],
+  "sources": [
+    {
+      "month": "202401",
+      "rows": 2312,
+      "sha256": "1b6b1a7b85b37dd7dc210a6657b2b42d139015525051e79d136ce4ec4763550b",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20240101 TO 20240131] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202402",
+      "rows": 2654,
+      "sha256": "92283452290cc93fde603b9d3a4a9d983d73c994e5b6e6e69a3533a7500f72ec",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20240201 TO 20240229] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202403",
+      "rows": 2493,
+      "sha256": "2c33f04c31d116c710c7ea096924cddf9ca8a9683f1548a0f80186775e480101",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20240301 TO 20240331] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202404",
+      "rows": 2713,
+      "sha256": "8bf5de722746c31cd6699af61fbad720c09ad8a2875207be3b30d81058d2bab7",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20240401 TO 20240430] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202405",
+      "rows": 2935,
+      "sha256": "8305121745abcf40feba7de3de6ced7dbf43b81ac585e127050f2755593d6fb7",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20240501 TO 20240531] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202406",
+      "rows": 2445,
+      "sha256": "ab96390a73dfc0fa3d344bd9cb0ee9593497c8fea88c91d00ddb879160dc0b0b",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20240601 TO 20240630] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202407",
+      "rows": 2665,
+      "sha256": "3b6263e9269e6dce07586daf27f724cdf2d1828aa1c1d3e03145cb2c3103bc38",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20240701 TO 20240731] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202408",
+      "rows": 2601,
+      "sha256": "6ca21fd1b771a2498b40f380ad9c93d69f5eb5f8640582a662d228b393b9606e",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20240801 TO 20240831] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202409",
+      "rows": 2730,
+      "sha256": "753d4f8460f5337c2c6082c1ac3489601f885bed831d08e4883dc57434eb90c0",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20240901 TO 20240930] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202410",
+      "rows": 2901,
+      "sha256": "eb940540f75b2824b9493a1ce9ba8f6ea4f62589fd6c9ef253402dfd7f09e416",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20241001 TO 20241031] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202411",
+      "rows": 2524,
+      "sha256": "087b7615c9a87e74fd2e9ecceef2b8fd07a70c1c4d486637ac615b2ea767adad",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20241101 TO 20241130] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202412",
+      "rows": 2416,
+      "sha256": "9e7c1e9eea991ec9219a9284765b0289a4ffab43153e0ec396c49f1577ad3916",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20241201 TO 20241231] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202501",
+      "rows": 2530,
+      "sha256": "fbf2fd8f87ee30f908664aeed4e052ef9eb3eb38e5f7463666354822ac3eda93",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20250101 TO 20250131] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202502",
+      "rows": 2501,
+      "sha256": "001378901b2eda1d4f2a2ea91733bb137af115533e6530059bd540c613f33270",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20250201 TO 20250228] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202503",
+      "rows": 2433,
+      "sha256": "2d4b376fca57d49397bd3af4532e54db45ebaaf4189a3c1450f257f5b597f904",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20250301 TO 20250331] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202504",
+      "rows": 2707,
+      "sha256": "5683324c21200bade7c3bfc38ba886c3c79df394f825214bf8ba199ec3672811",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20250401 TO 20250430] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202505",
+      "rows": 2482,
+      "sha256": "f6036e370d16eadf16c3b98cafe83fead166b260bfe10a917a51bf498c6d8352",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20250501 TO 20250531] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202506",
+      "rows": 2348,
+      "sha256": "d4470ac0bb7c294a6670c07e25a8479045cbfeb119c81ecfec5b012067fa8d54",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20250601 TO 20250630] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202507",
+      "rows": 2290,
+      "sha256": "82d74079b1b1e511695aca9514ad085ac38bc3695f5db34d45790ce49ef0ed46",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20250701 TO 20250731] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202508",
+      "rows": 2041,
+      "sha256": "80d3dca5d046ccb96bc999fef1136f8e67fd327c2dee9676037020e3f47836c0",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20250801 TO 20250831] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202509",
+      "rows": 2164,
+      "sha256": "82eee069a059f1899f2f068404cfd000c2ac91798fda9341910ebd01247d920f",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20250901 TO 20250930] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202510",
+      "rows": 2113,
+      "sha256": "0622a409ab413bf84f5f343d012c5afc9a309fc1de98d208df334c23987a84b1",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20251001 TO 20251031] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202511",
+      "rows": 1969,
+      "sha256": "8b37da0ef6324283e5dcdbb21036f00dfb75bb0187ccdb62a94dbc18e8376a9b",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20251101 TO 20251130] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    },
+    {
+      "month": "202512",
+      "rows": 2277,
+      "sha256": "7fd73abdc106707137661fffd7b6ed441d05fc567faf55f5c5214a7be41deff9",
+      "updated": "2026-10-28",
+      "query": "receivedate:[20251201 TO 20251231] AND patient.drug.openfda.generic_name:(APIXABAN OR WARFARIN OR DABIGATRAN)"
+    }
+  ],
+  "features": [
+    "age decades from 65, clipped to 0\u2013100 years",
+    "age missing",
+    "sex female",
+    "sex unknown",
+    "apixaban",
+    "dabigatran",
+    "AF/flutter indication",
+    "VTE indication",
+    "indication missing or unspecified",
+    "log of total drug entries, capped at 40",
+    "aspirin listed",
+    "selected NSAID listed",
+    "selected other antiplatelet listed"
+  ],
+  "notes": [
+    "Trained on 2024 reports and evaluated in 2025 reports. Follow-ups recorded in a later year are excluded.",
+    "The reports name exactly one of the three target active drugs as suspect. Other suspect drugs may be present.",
+    "These labels reflect reaction text in submitted reports. Unreported events and people without reports are absent.",
+    "No incidence, causality, individual outcome or comparative safety can be inferred. Outputs have no role in treatment selection."
+  ]
+}

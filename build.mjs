@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import {build} from 'esbuild';
+import {ATTRIBUTION} from 'open-anatomy-3d';
+const read=name=>fs.readFileSync(name,'utf8');
+const bundle=await build({entryPoints:['app.js'],bundle:true,format:'iife',minify:true,write:false,target:['chrome105','safari16'],legalComments:'none'});
+const model=fs.readFileSync('node_modules/open-anatomy-3d/models/anatomy-male.glb');
+const licenses=[ATTRIBUTION,read("node_modules/open-anatomy-3d/LICENSE-MODELS.md"),read("node_modules/open-anatomy-3d/LICENSE"),read("node_modules/three/LICENSE"),'Meshoptimizer decoder · MIT\nCopyright (C) 2016-2024, by Arseny Kapoulkine\n'+read("node_modules/three/LICENSE").split('authors').slice(1).join('authors')].join('\n\n');
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const fallback=fs.existsSync('views.json')?read('views.json'):'null';
+const html=read('template.html').replace('%%STYLE%%',()=>read("style.css")+'\n'+read("studies.css")+'\n'+read("case.css")+'\n'+read("review.css")).replace("%%LUNG%%",()=>read("lung-segments.json")).replace("%%BODY%%",()=>model.toString('base64')).replace('%%DATA%%',()=>read("evidence.json").replaceAll('<','\\u003c')).replace("%%LICENSES%%",()=>esc(licenses)).replace("%%APP%%",()=>bundle.outputFiles[0].text.replaceAll('</script','<\\/script')).replace("%%VIEWS%%",()=>fallback);
+if(/%%[A-Z]+%%/.test(html))throw Error("Unbound template slot");
+fs.writeFileSync('Patient-Twin-3D.html',html);
+console.log('Built standalone Patient-Twin-3D.html · '+(Buffer.byteLength(html)/1048576).toFixed(1)+' MiB');

@@ -1,0 +1,3818 @@
+[
+  {
+    "id": "M001",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 42,
+      "sex": "male",
+      "height": 157,
+      "weight": 62,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 82,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 200,
+        "alt": 15,
+        "ast": 16,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M002",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 59,
+      "sex": "female",
+      "height": 164,
+      "weight": 69,
+      "conditions": [
+        "af",
+        "hypertension",
+        "diabetes"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 93,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 211,
+        "alt": 17,
+        "ast": 23,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M003",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 76,
+      "sex": "male",
+      "height": 171,
+      "weight": 76,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "ibuprofen",
+          "name": "",
+          "status": "past",
+          "end": "6 months ago",
+          "regimen": "",
+          "reason": "Course completed"
+        },
+        {
+          "id": "omeprazole",
+          "name": "",
+          "status": "past",
+          "end": "6 months ago",
+          "regimen": "",
+          "reason": "Course completed"
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 104,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 222,
+        "alt": 19,
+        "ast": 17,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M004",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 56,
+      "sex": "female",
+      "height": 178,
+      "weight": 83,
+      "conditions": [
+        "af",
+        "bleed"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 87,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 233,
+        "alt": 21,
+        "ast": 24,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "ACTIVE_BLEED"
+    ]
+  },
+  {
+    "id": "M005",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 73,
+      "sex": "male",
+      "height": 159,
+      "weight": 64,
+      "conditions": [
+        "af",
+        "bleed"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "naproxen",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 98,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 244,
+        "alt": 23,
+        "ast": 18,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "ACTIVE_BLEED",
+      "NSAID"
+    ]
+  },
+  {
+    "id": "M006",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 53,
+      "sex": "female",
+      "height": 166,
+      "weight": 71,
+      "conditions": [
+        "af",
+        "bleed"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "aspirin",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 109,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 255,
+        "alt": 25,
+        "ast": 25,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "ACTIVE_BLEED",
+      "ANTIPLATELET"
+    ]
+  },
+  {
+    "id": "M007",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 70,
+      "sex": "male",
+      "height": 173,
+      "weight": 78,
+      "conditions": [
+        "stroke"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 92,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 200,
+        "alt": 27,
+        "ast": 19,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "NO_AF"
+    ]
+  },
+  {
+    "id": "M008",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 50,
+      "sex": "female",
+      "height": 180,
+      "weight": 85,
+      "conditions": [],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 103,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 211,
+        "alt": 15,
+        "ast": 26,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "NO_AF"
+    ]
+  },
+  {
+    "id": "M009",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 67,
+      "sex": "male",
+      "height": 161,
+      "weight": 66,
+      "conditions": [
+        "af",
+        "valve"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 86,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 222,
+        "alt": 17,
+        "ast": 20,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "VALVE"
+    ]
+  },
+  {
+    "id": "M010",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 47,
+      "sex": "female",
+      "height": 168,
+      "weight": 73,
+      "conditions": [
+        "af",
+        "mitral"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 97,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 233,
+        "alt": 19,
+        "ast": 27,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "VALVE"
+    ]
+  },
+  {
+    "id": "M011",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 31,
+      "sex": "female",
+      "height": 175,
+      "weight": 80,
+      "conditions": [
+        "af",
+        "pregnancy"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 108,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 244,
+        "alt": 21,
+        "ast": 21,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "PREGNANCY"
+    ]
+  },
+  {
+    "id": "M012",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 28,
+      "sex": "female",
+      "height": 182,
+      "weight": 87,
+      "conditions": [
+        "af",
+        "pregnancy"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 91,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 255,
+        "alt": 23,
+        "ast": 28,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "PREGNANCY"
+    ]
+  },
+  {
+    "id": "M013",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 61,
+      "sex": "male",
+      "height": 163,
+      "weight": 68,
+      "conditions": [
+        "af",
+        "liver"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 102,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 200,
+        "alt": 25,
+        "ast": 22,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "LIVER_DISEASE"
+    ]
+  },
+  {
+    "id": "M014",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 78,
+      "sex": "female",
+      "height": 170,
+      "weight": 75,
+      "conditions": [
+        "af",
+        "liver",
+        "ulcer"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 85,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 211,
+        "alt": 27,
+        "ast": 16,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "LIVER_DISEASE",
+      "ULCER"
+    ]
+  },
+  {
+    "id": "M015",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 58,
+      "sex": "male",
+      "height": 177,
+      "weight": 82,
+      "conditions": [
+        "af",
+        "unstable"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 96,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 222,
+        "alt": 15,
+        "ast": 23,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "RENAL_UNSTABLE"
+    ]
+  },
+  {
+    "id": "M016",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 75,
+      "sex": "female",
+      "height": 158,
+      "weight": 63,
+      "conditions": [
+        "af",
+        "dialysis"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 107,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 233,
+        "alt": 17,
+        "ast": 17,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "RENAL_UNSTABLE"
+    ]
+  },
+  {
+    "id": "M017",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 55,
+      "sex": "male",
+      "height": 165,
+      "weight": 70,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {
+        "scr": "unstable"
+      },
+      "labs": {
+        "scr": 1.1,
+        "crcl": null,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 244,
+        "alt": 19,
+        "ast": 24,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "RENAL_UNSTABLE"
+    ]
+  },
+  {
+    "id": "M018",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 72,
+      "sex": "female",
+      "height": 172,
+      "weight": 77,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": null,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 255,
+        "alt": 21,
+        "ast": 18,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "RENAL_MISSING"
+    ]
+  },
+  {
+    "id": "M019",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 52,
+      "sex": "male",
+      "height": 179,
+      "weight": 84,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": null,
+        "inr": 1.1,
+        "hgb": null,
+        "platelets": 200,
+        "alt": 23,
+        "ast": 25,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "RENAL_MISSING",
+      "CBC_MISSING"
+    ]
+  },
+  {
+    "id": "M020",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 69,
+      "sex": "female",
+      "height": 160,
+      "weight": 65,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": false,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 95,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 211,
+        "alt": 25,
+        "ast": 19,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "UNRECONCILED"
+    ]
+  },
+  {
+    "id": "M021",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 49,
+      "sex": "male",
+      "height": 167,
+      "weight": 72,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": false,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 106,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 222,
+        "alt": 27,
+        "ast": null,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "UNRECONCILED",
+      "LFT_MISSING"
+    ]
+  },
+  {
+    "id": "M022",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 66,
+      "sex": "female",
+      "height": 174,
+      "weight": 79,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [
+        "apixaban"
+      ],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 89,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 233,
+        "alt": 15,
+        "ast": 20,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "ALLERGY"
+    ]
+  },
+  {
+    "id": "M023",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 46,
+      "sex": "male",
+      "height": 181,
+      "weight": 86,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [
+        "dabigatran"
+      ],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 100,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 244,
+        "alt": 17,
+        "ast": 27,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "ALLERGY"
+    ]
+  },
+  {
+    "id": "M024",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 63,
+      "sex": "female",
+      "height": 162,
+      "weight": 67,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [
+        "warfarin"
+      ],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 83,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 255,
+        "alt": 19,
+        "ast": 21,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "ALLERGY"
+    ]
+  },
+  {
+    "id": "M025",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 43,
+      "sex": "male",
+      "height": 169,
+      "weight": 74,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [
+        "warfarin"
+      ],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 94,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 200,
+        "alt": 21,
+        "ast": 28,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M026",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 60,
+      "sex": "female",
+      "height": 176,
+      "weight": 81,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [
+        "apixaban"
+      ],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 105,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 211,
+        "alt": 23,
+        "ast": 22,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M027",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 77,
+      "sex": "male",
+      "height": 157,
+      "weight": 62,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [
+        "other"
+      ],
+      "otherAllergy": "Unspecified antibiotic",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 88,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 222,
+        "alt": 25,
+        "ast": 16,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "ALLERGY_UNKNOWN"
+    ]
+  },
+  {
+    "id": "M028",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 57,
+      "sex": "female",
+      "height": 164,
+      "weight": 69,
+      "conditions": [
+        "af",
+        "ulcer"
+      ],
+      "otherCondition": "",
+      "allergies": [
+        "other"
+      ],
+      "otherAllergy": "Unidentified analgesic",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 99,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 233,
+        "alt": 27,
+        "ast": 23,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "ALLERGY_UNKNOWN",
+      "ULCER"
+    ]
+  },
+  {
+    "id": "M029",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 74,
+      "sex": "male",
+      "height": 171,
+      "weight": 76,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "apixaban",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 82,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 244,
+        "alt": 15,
+        "ast": 17,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "ANTICOAGULANT_OVERLAP"
+    ]
+  },
+  {
+    "id": "M030",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 54,
+      "sex": "female",
+      "height": 178,
+      "weight": 83,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "warfarin",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 93,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 255,
+        "alt": 17,
+        "ast": 24,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "ANTICOAGULANT_OVERLAP"
+    ]
+  },
+  {
+    "id": "M031",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 71,
+      "sex": "male",
+      "height": 159,
+      "weight": 64,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "dabigatran",
+          "name": "",
+          "status": "uncertain",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 104,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 200,
+        "alt": 19,
+        "ast": 18,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "ANTICOAGULANT_OVERLAP",
+      "UNCERTAIN_USE"
+    ]
+  },
+  {
+    "id": "M032",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 51,
+      "sex": "female",
+      "height": 166,
+      "weight": 71,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "dabigatran",
+          "name": "",
+          "status": "past",
+          "end": "2 months ago",
+          "regimen": "",
+          "reason": "Course completed"
+        },
+        {
+          "id": "aspirin",
+          "name": "",
+          "status": "past",
+          "end": "2 months ago",
+          "regimen": "",
+          "reason": "Course completed"
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 87,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 211,
+        "alt": 21,
+        "ast": 25,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M033",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 68,
+      "sex": "male",
+      "height": 173,
+      "weight": 78,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "other",
+          "name": "Unidentified supplement",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 98,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 222,
+        "alt": 23,
+        "ast": 19,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "UNKNOWN_DRUG"
+    ]
+  },
+  {
+    "id": "M034",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 48,
+      "sex": "female",
+      "height": 180,
+      "weight": 85,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "other",
+          "name": "Unidentified supplement",
+          "status": "uncertain",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 109,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 233,
+        "alt": 25,
+        "ast": 26,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "UNKNOWN_DRUG",
+      "UNCERTAIN_USE"
+    ]
+  },
+  {
+    "id": "M035",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 65,
+      "sex": "male",
+      "height": 161,
+      "weight": 66,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "other",
+          "name": "Unidentified supplement",
+          "status": "past",
+          "end": "6 months ago",
+          "regimen": "",
+          "reason": "Course completed"
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 92,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 244,
+        "alt": 27,
+        "ast": 20,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M036",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 45,
+      "sex": "female",
+      "height": 168,
+      "weight": 73,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "apixaban",
+          "name": "",
+          "status": "past",
+          "end": "2 months ago",
+          "regimen": "",
+          "reason": "Course completed"
+        },
+        {
+          "id": "amiodarone",
+          "name": "",
+          "status": "past",
+          "end": "2 months ago",
+          "regimen": "",
+          "reason": "Course completed"
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 103,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 255,
+        "alt": 15,
+        "ast": 27,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M037",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 62,
+      "sex": "male",
+      "height": 175,
+      "weight": 80,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "rifampin",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 86,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 200,
+        "alt": 17,
+        "ast": 21,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "DOAC_INDUCER"
+    ]
+  },
+  {
+    "id": "M038",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 42,
+      "sex": "female",
+      "height": 182,
+      "weight": 87,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "rifampin",
+          "name": "",
+          "status": "uncertain",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 97,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 211,
+        "alt": 19,
+        "ast": 28,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "DOAC_INDUCER",
+      "UNCERTAIN_USE"
+    ]
+  },
+  {
+    "id": "M039",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 59,
+      "sex": "male",
+      "height": 163,
+      "weight": 68,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "rifampin",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 108,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 222,
+        "alt": 21,
+        "ast": 22,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "WARFARIN_CYP"
+    ]
+  },
+  {
+    "id": "M040",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 76,
+      "sex": "female",
+      "height": 170,
+      "weight": 75,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "ketoconazole",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 91,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 233,
+        "alt": 23,
+        "ast": 16,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "DOAC_INHIBITOR"
+    ]
+  },
+  {
+    "id": "M041",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 56,
+      "sex": "male",
+      "height": 177,
+      "weight": 82,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "ketoconazole",
+          "name": "",
+          "status": "uncertain",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 102,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 244,
+        "alt": 25,
+        "ast": 23,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "DOAC_INHIBITOR",
+      "UNCERTAIN_USE"
+    ]
+  },
+  {
+    "id": "M042",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 73,
+      "sex": "female",
+      "height": 158,
+      "weight": 63,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "ketoconazole",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 85,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 255,
+        "alt": 27,
+        "ast": 17,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "WARFARIN_CYP"
+    ]
+  },
+  {
+    "id": "M043",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 53,
+      "sex": "male",
+      "height": 165,
+      "weight": 70,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "rifampin",
+          "name": "",
+          "status": "past",
+          "end": "6 months ago",
+          "regimen": "",
+          "reason": "Course completed"
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 96,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 200,
+        "alt": 15,
+        "ast": 24,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M044",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 70,
+      "sex": "female",
+      "height": 172,
+      "weight": 77,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "ketoconazole",
+          "name": "",
+          "status": "past",
+          "end": "2 months ago",
+          "regimen": "",
+          "reason": "Course completed"
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 107,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 211,
+        "alt": 17,
+        "ast": 18,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M045",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 50,
+      "sex": "male",
+      "height": 179,
+      "weight": 84,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "amiodarone",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 90,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 222,
+        "alt": 19,
+        "ast": 25,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "WARFARIN_CYP"
+    ]
+  },
+  {
+    "id": "M046",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 67,
+      "sex": "female",
+      "height": 160,
+      "weight": 65,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "omeprazole",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 101,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 233,
+        "alt": 21,
+        "ast": 19,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M047",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 47,
+      "sex": "male",
+      "height": 167,
+      "weight": 72,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "amiodarone",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 84,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 244,
+        "alt": 23,
+        "ast": 26,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "DABIGATRAN_PGP"
+    ]
+  },
+  {
+    "id": "M048",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 64,
+      "sex": "female",
+      "height": 174,
+      "weight": 79,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "omeprazole",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 95,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 255,
+        "alt": 25,
+        "ast": 20,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "WARFARIN_CYP"
+    ]
+  },
+  {
+    "id": "M049",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 44,
+      "sex": "male",
+      "height": 181,
+      "weight": 86,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "ibuprofen",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 106,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 200,
+        "alt": 27,
+        "ast": 27,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "NSAID"
+    ]
+  },
+  {
+    "id": "M050",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 61,
+      "sex": "female",
+      "height": 162,
+      "weight": 67,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "naproxen",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 89,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 211,
+        "alt": 15,
+        "ast": 21,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "NSAID"
+    ]
+  },
+  {
+    "id": "M051",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 78,
+      "sex": "male",
+      "height": 169,
+      "weight": 74,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "ibuprofen",
+          "name": "",
+          "status": "uncertain",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 100,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 222,
+        "alt": 17,
+        "ast": 28,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "NSAID",
+      "UNCERTAIN_USE"
+    ]
+  },
+  {
+    "id": "M052",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 58,
+      "sex": "female",
+      "height": 176,
+      "weight": 81,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "ibuprofen",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        },
+        {
+          "id": "naproxen",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 83,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 233,
+        "alt": 19,
+        "ast": 22,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "NSAID"
+    ]
+  },
+  {
+    "id": "M053",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 75,
+      "sex": "male",
+      "height": 157,
+      "weight": 62,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "aspirin",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 94,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 244,
+        "alt": 21,
+        "ast": 16,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "ANTIPLATELET"
+    ]
+  },
+  {
+    "id": "M054",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 55,
+      "sex": "female",
+      "height": 164,
+      "weight": 69,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "clopidogrel",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 105,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 255,
+        "alt": 23,
+        "ast": 23,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "ANTIPLATELET"
+    ]
+  },
+  {
+    "id": "M055",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 72,
+      "sex": "male",
+      "height": 171,
+      "weight": 76,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "clopidogrel",
+          "name": "",
+          "status": "uncertain",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 88,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 200,
+        "alt": 25,
+        "ast": 17,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "ANTIPLATELET",
+      "UNCERTAIN_USE"
+    ]
+  },
+  {
+    "id": "M056",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 52,
+      "sex": "female",
+      "height": 178,
+      "weight": 83,
+      "conditions": [
+        "af",
+        "ulcer"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "aspirin",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        },
+        {
+          "id": "ibuprofen",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 99,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 211,
+        "alt": 27,
+        "ast": 24,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "NSAID",
+      "ANTIPLATELET",
+      "ULCER"
+    ]
+  },
+  {
+    "id": "M057",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 69,
+      "sex": "male",
+      "height": 159,
+      "weight": 64,
+      "conditions": [
+        "af",
+        "ulcer"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "aspirin",
+          "name": "",
+          "status": "past",
+          "end": "6 months ago",
+          "regimen": "",
+          "reason": "Course completed"
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 82,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 222,
+        "alt": 15,
+        "ast": 18,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "ULCER"
+    ]
+  },
+  {
+    "id": "M058",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 49,
+      "sex": "female",
+      "height": 166,
+      "weight": 71,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "clopidogrel",
+          "name": "",
+          "status": "past",
+          "end": "2 months ago",
+          "regimen": "",
+          "reason": "Course completed"
+        },
+        {
+          "id": "naproxen",
+          "name": "",
+          "status": "past",
+          "end": "2 months ago",
+          "regimen": "",
+          "reason": "Course completed"
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 93,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 233,
+        "alt": 17,
+        "ast": 25,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M059",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 66,
+      "sex": "male",
+      "height": 173,
+      "weight": 78,
+      "conditions": [
+        "af",
+        "ulcer"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "ibuprofen",
+          "name": "",
+          "status": "past",
+          "end": "6 months ago",
+          "regimen": "",
+          "reason": "Course completed"
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 104,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 244,
+        "alt": 19,
+        "ast": 19,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "ULCER"
+    ]
+  },
+  {
+    "id": "M060",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 46,
+      "sex": "female",
+      "height": 180,
+      "weight": 85,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": true,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 87,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 255,
+        "alt": 21,
+        "ast": 26,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "VITAMIN_K"
+    ]
+  },
+  {
+    "id": "M061",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 63,
+      "sex": "male",
+      "height": 161,
+      "weight": 66,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": true,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 98,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 200,
+        "alt": 23,
+        "ast": 20,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M062",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 43,
+      "sex": "female",
+      "height": 168,
+      "weight": 73,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": true,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 109,
+        "inr": null,
+        "hgb": 14.1,
+        "platelets": 211,
+        "alt": 25,
+        "ast": 27,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M063",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 60,
+      "sex": "male",
+      "height": 175,
+      "weight": 80,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 92,
+        "inr": null,
+        "hgb": 14.2,
+        "platelets": 222,
+        "alt": 27,
+        "ast": 21,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "INR_MISSING"
+    ]
+  },
+  {
+    "id": "M064",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 77,
+      "sex": "female",
+      "height": 182,
+      "weight": 87,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 103,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": null,
+        "alt": 15,
+        "ast": 28,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "CBC_MISSING"
+    ]
+  },
+  {
+    "id": "M065",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 57,
+      "sex": "male",
+      "height": 163,
+      "weight": 68,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 86,
+        "inr": 1.1,
+        "hgb": null,
+        "platelets": 244,
+        "alt": 17,
+        "ast": 22,
+        "bilirubin": null
+      }
+    },
+    "expected": [
+      "CBC_MISSING",
+      "LFT_MISSING"
+    ]
+  },
+  {
+    "id": "M066",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 74,
+      "sex": "female",
+      "height": 170,
+      "weight": 75,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 97,
+        "inr": null,
+        "hgb": 14.2,
+        "platelets": 255,
+        "alt": null,
+        "ast": 16,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "LFT_MISSING",
+      "INR_MISSING"
+    ]
+  },
+  {
+    "id": "M067",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 54,
+      "sex": "male",
+      "height": 177,
+      "weight": 82,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {
+        "hgb": "low"
+      },
+      "labs": {
+        "scr": null,
+        "crcl": 108,
+        "inr": 1.1,
+        "hgb": 8.7,
+        "platelets": 200,
+        "alt": 21,
+        "ast": 23,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "LOW_HGB"
+    ]
+  },
+  {
+    "id": "M068",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 71,
+      "sex": "female",
+      "height": 158,
+      "weight": 63,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {
+        "platelets": "low"
+      },
+      "labs": {
+        "scr": null,
+        "crcl": 91,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 80,
+        "alt": 23,
+        "ast": 17,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "LOW_PLATELETS"
+    ]
+  },
+  {
+    "id": "M069",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 51,
+      "sex": "male",
+      "height": 165,
+      "weight": 70,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {
+        "inr": "outside"
+      },
+      "labs": {
+        "scr": null,
+        "crcl": 102,
+        "inr": 4.5,
+        "hgb": 14.2,
+        "platelets": 222,
+        "alt": 25,
+        "ast": 24,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "INR_FLAG"
+    ]
+  },
+  {
+    "id": "M070",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 68,
+      "sex": "female",
+      "height": 172,
+      "weight": 77,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {
+        "alt": "high"
+      },
+      "labs": {
+        "scr": null,
+        "crcl": 85,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 233,
+        "alt": 105,
+        "ast": 18,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "LIVER_FLAG"
+    ]
+  },
+  {
+    "id": "M071",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 48,
+      "sex": "male",
+      "height": 179,
+      "weight": 84,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {
+        "ast": "high",
+        "bilirubin": "high"
+      },
+      "labs": {
+        "scr": null,
+        "crcl": 96,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 244,
+        "alt": 15,
+        "ast": 100,
+        "bilirubin": 3.1
+      }
+    },
+    "expected": [
+      "LIVER_FLAG"
+    ]
+  },
+  {
+    "id": "M072",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 65,
+      "sex": "female",
+      "height": 160,
+      "weight": 65,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {
+        "hgb": "low",
+        "platelets": "low"
+      },
+      "labs": {
+        "scr": null,
+        "crcl": 107,
+        "inr": 1.1,
+        "hgb": 9.5,
+        "platelets": 76,
+        "alt": 17,
+        "ast": 19,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "LOW_HGB",
+      "LOW_PLATELETS"
+    ]
+  },
+  {
+    "id": "M073",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 45,
+      "sex": "male",
+      "height": 167,
+      "weight": 72,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 90,
+        "inr": 1.1,
+        "hgb": 8.7,
+        "platelets": 80,
+        "alt": 19,
+        "ast": 26,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M074",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 62,
+      "sex": "female",
+      "height": 174,
+      "weight": 79,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {
+        "inr": "outside"
+      },
+      "labs": {
+        "scr": null,
+        "crcl": 101,
+        "inr": 4.5,
+        "hgb": 14.1,
+        "platelets": 211,
+        "alt": 21,
+        "ast": 20,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M075",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 42,
+      "sex": "male",
+      "height": 181,
+      "weight": 86,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 29.9,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 222,
+        "alt": 23,
+        "ast": 27,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "RENAL_RANGE"
+    ]
+  },
+  {
+    "id": "M076",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 59,
+      "sex": "female",
+      "height": 162,
+      "weight": 67,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 30,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 233,
+        "alt": 25,
+        "ast": 21,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "RENAL_REVIEW"
+    ]
+  },
+  {
+    "id": "M077",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 76,
+      "sex": "male",
+      "height": 169,
+      "weight": 74,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 49.9,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 244,
+        "alt": 27,
+        "ast": 28,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "RENAL_REVIEW"
+    ]
+  },
+  {
+    "id": "M078",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 56,
+      "sex": "female",
+      "height": 176,
+      "weight": 81,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 50,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 255,
+        "alt": 15,
+        "ast": 22,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "RENAL_REVIEW"
+    ]
+  },
+  {
+    "id": "M079",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 73,
+      "sex": "male",
+      "height": 157,
+      "weight": 62,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 79.9,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 200,
+        "alt": 17,
+        "ast": 16,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "RENAL_REVIEW"
+    ]
+  },
+  {
+    "id": "M080",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 53,
+      "sex": "female",
+      "height": 164,
+      "weight": 69,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 80,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 211,
+        "alt": 19,
+        "ast": 23,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M081",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 70,
+      "sex": "male",
+      "height": 171,
+      "weight": 76,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 120,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 222,
+        "alt": 21,
+        "ast": 17,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "M082",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 50,
+      "sex": "female",
+      "height": 178,
+      "weight": 83,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 120.1,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 233,
+        "alt": 23,
+        "ast": 24,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "RENAL_RANGE"
+    ]
+  },
+  {
+    "id": "M083",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 67,
+      "sex": "male",
+      "height": 159,
+      "weight": 64,
+      "conditions": [
+        "af",
+        "ckd"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 88,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 244,
+        "alt": 25,
+        "ast": 18,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "RENAL_REVIEW"
+    ]
+  },
+  {
+    "id": "M084",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 47,
+      "sex": "female",
+      "height": 166,
+      "weight": 71,
+      "conditions": [
+        "af",
+        "ckd"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {
+        "inr": "outside"
+      },
+      "labs": {
+        "scr": null,
+        "crcl": 43,
+        "inr": 4.1,
+        "hgb": 14.2,
+        "platelets": 255,
+        "alt": 27,
+        "ast": 25,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "RENAL_REVIEW",
+      "INR_FLAG"
+    ]
+  },
+  {
+    "id": "M085",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 80,
+      "sex": "male",
+      "height": 173,
+      "weight": 78,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 82,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 200,
+        "alt": 15,
+        "ast": 19,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "APIXABAN_CRITERIA"
+    ]
+  },
+  {
+    "id": "M086",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 81,
+      "sex": "female",
+      "height": 180,
+      "weight": 55,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "amiodarone",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 49,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 211,
+        "alt": 17,
+        "ast": 26,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "DABIGATRAN_PGP",
+      "RENAL_REVIEW"
+    ]
+  },
+  {
+    "id": "M087",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 81,
+      "sex": "male",
+      "height": 161,
+      "weight": 55,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "rifampin",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": true,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 104,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 222,
+        "alt": 19,
+        "ast": 20,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "WARFARIN_CYP",
+      "VITAMIN_K"
+    ]
+  },
+  {
+    "id": "M088",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 78,
+      "sex": "female",
+      "height": 168,
+      "weight": 60,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 87,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 233,
+        "alt": 21,
+        "ast": 27,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "APIXABAN_CRITERIA"
+    ]
+  },
+  {
+    "id": "M089",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 69,
+      "sex": "male",
+      "height": 175,
+      "weight": 72,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": 1.5,
+        "crcl": null,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 244,
+        "alt": 23,
+        "ast": 21,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "RENAL_REVIEW"
+    ]
+  },
+  {
+    "id": "M090",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 75,
+      "sex": "female",
+      "height": 182,
+      "weight": 87,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "amiodarone",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": true,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 109,
+        "inr": null,
+        "hgb": 14.2,
+        "platelets": 255,
+        "alt": 25,
+        "ast": 28,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "VITAMIN_K",
+      "INR_MISSING",
+      "WARFARIN_CYP"
+    ]
+  },
+  {
+    "id": "M091",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 69,
+      "sex": "male",
+      "height": 163,
+      "weight": 72,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": 1.5,
+        "crcl": null,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 200,
+        "alt": 27,
+        "ast": 22,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "APIXABAN_CRITERIA",
+      "RENAL_REVIEW"
+    ]
+  },
+  {
+    "id": "M092",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 72,
+      "sex": "female",
+      "height": 170,
+      "weight": 75,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "naproxen",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        },
+        {
+          "id": "warfarin",
+          "name": "",
+          "status": "uncertain",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 103,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 211,
+        "alt": 15,
+        "ast": 16,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "ANTICOAGULANT_OVERLAP",
+      "NSAID",
+      "UNCERTAIN_USE"
+    ]
+  },
+  {
+    "id": "M093",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 52,
+      "sex": "male",
+      "height": 177,
+      "weight": 82,
+      "conditions": [
+        "af",
+        "bleed"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {
+        "hgb": "low",
+        "inr": "outside"
+      },
+      "labs": {
+        "scr": null,
+        "crcl": 86,
+        "inr": 4.9,
+        "hgb": 8,
+        "platelets": 222,
+        "alt": 17,
+        "ast": 23,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "ACTIVE_BLEED",
+      "LOW_HGB",
+      "INR_FLAG"
+    ]
+  },
+  {
+    "id": "M094",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 79,
+      "sex": "male",
+      "height": 158,
+      "weight": 61,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": 1.49,
+        "crcl": null,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 233,
+        "alt": 19,
+        "ast": 17,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "RENAL_REVIEW"
+    ]
+  },
+  {
+    "id": "M095",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 49,
+      "sex": "male",
+      "height": 165,
+      "weight": 70,
+      "conditions": [
+        "af",
+        "ckd"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "ketoconazole",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 34,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 244,
+        "alt": 21,
+        "ast": 24,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "DOAC_INHIBITOR",
+      "RENAL_REVIEW"
+    ]
+  },
+  {
+    "id": "M096",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 66,
+      "sex": "female",
+      "height": 172,
+      "weight": 77,
+      "conditions": [],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [],
+      "greens": false,
+      "reconciled": false,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": null,
+        "inr": null,
+        "hgb": null,
+        "platelets": null,
+        "alt": null,
+        "ast": null,
+        "bilirubin": null
+      }
+    },
+    "expected": [
+      "UNRECONCILED",
+      "NO_AF",
+      "RENAL_MISSING",
+      "CBC_MISSING",
+      "LFT_MISSING",
+      "INR_MISSING"
+    ]
+  },
+  {
+    "id": "M097",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 86,
+      "sex": "male",
+      "height": 179,
+      "weight": 59,
+      "conditions": [
+        "af",
+        "bleed",
+        "ulcer"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "aspirin",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 102,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 200,
+        "alt": 25,
+        "ast": 25,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": [
+      "ACTIVE_BLEED",
+      "APIXABAN_CRITERIA",
+      "ULCER",
+      "ANTIPLATELET"
+    ]
+  },
+  {
+    "id": "M098",
+    "medicine": "dabigatran",
+    "patient": {
+      "age": 63,
+      "sex": "female",
+      "height": 160,
+      "weight": 65,
+      "conditions": [
+        "af",
+        "valve"
+      ],
+      "otherCondition": "",
+      "allergies": [
+        "dabigatran"
+      ],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "rifampin",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": null,
+        "crcl": 85,
+        "inr": 1.1,
+        "hgb": 14.1,
+        "platelets": 211,
+        "alt": 27,
+        "ast": 19,
+        "bilirubin": 0.7
+      }
+    },
+    "expected": [
+      "ALLERGY",
+      "VALVE",
+      "DOAC_INDUCER"
+    ]
+  },
+  {
+    "id": "M099",
+    "medicine": "warfarin",
+    "patient": {
+      "age": 43,
+      "sex": "male",
+      "height": 167,
+      "weight": 72,
+      "conditions": [
+        "af",
+        "bleed"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "dabigatran",
+          "name": "",
+          "status": "current",
+          "end": "",
+          "regimen": "",
+          "reason": ""
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {
+        "platelets": "low"
+      },
+      "labs": {
+        "scr": null,
+        "crcl": 96,
+        "inr": 1.1,
+        "hgb": 14.2,
+        "platelets": 62,
+        "alt": 15,
+        "ast": 26,
+        "bilirubin": 0.8
+      }
+    },
+    "expected": [
+      "ACTIVE_BLEED",
+      "ANTICOAGULANT_OVERLAP",
+      "LOW_PLATELETS"
+    ]
+  },
+  {
+    "id": "M100",
+    "medicine": "apixaban",
+    "patient": {
+      "age": 72,
+      "sex": "female",
+      "height": 174,
+      "weight": 80,
+      "conditions": [
+        "af"
+      ],
+      "otherCondition": "",
+      "allergies": [],
+      "otherAllergy": "",
+      "meds": [
+        {
+          "id": "ibuprofen",
+          "name": "",
+          "status": "past",
+          "end": "2 months ago",
+          "regimen": "",
+          "reason": "Course completed"
+        },
+        {
+          "id": "warfarin",
+          "name": "",
+          "status": "past",
+          "end": "2 months ago",
+          "regimen": "",
+          "reason": "Course completed"
+        }
+      ],
+      "greens": false,
+      "reconciled": true,
+      "labFlags": {},
+      "labs": {
+        "scr": 0.75,
+        "crcl": null,
+        "inr": 1.1,
+        "hgb": 14,
+        "platelets": 233,
+        "alt": 17,
+        "ast": 20,
+        "bilirubin": 0.6
+      }
+    },
+    "expected": []
+  }
+]

@@ -1,0 +1,144 @@
+{
+  "source": "https://doi.org/10.7488/ds/104",
+  "sha256": "a350aed2329bbcde23c05caaa96b9275b44b017adecc2fd02231d590454695d5",
+  "endpoint": "Six-month death or dependency among participants with recorded outcomes",
+  "unit": "Events per 1,000. Benefit = avoid minus assigned. Difference = larger minus smaller.",
+  "train": {
+    "n": 11563,
+    "sites": 277,
+    "events": 7191
+  },
+  "test": {
+    "n": 7722,
+    "sites": 187,
+    "events": 4934
+  },
+  "missing": 150,
+  "trainFolds": [
+    0,
+    1,
+    2
+  ],
+  "testFolds": [
+    3,
+    4
+  ],
+  "foldSeed": 183712,
+  "bootstrap": 2000,
+  "bootstrapSeed": 183803,
+  "baselineInputs": [
+    "age",
+    "male",
+    "systolic",
+    "delay",
+    "drowsy",
+    "unconscious",
+    "af",
+    "afUnavailable",
+    "priorAspirin",
+    "priorHeparin",
+    "priorHepUnavailable",
+    "ct",
+    "infarct",
+    "deficits",
+    "unassessed"
+  ],
+  "mainPenalty": 25.0,
+  "interactionPenalty": 100.0,
+  "aspirin": {
+    "threshold": 9.262145540481548,
+    "larger": {
+      "n": 3645,
+      "sites": 180,
+      "predicted": 32.022242368891774,
+      "avoid": {
+        "n": 1838,
+        "events": 914,
+        "p": 0.4972796517954298
+      },
+      "assigned": {
+        "n": 1807,
+        "events": 864,
+        "p": 0.4781405644714997
+      },
+      "benefit": 19.139087323930106,
+      "ci": [
+        -17.487805521792904,
+        53.3732286504389
+      ]
+    },
+    "smaller": {
+      "n": 4077,
+      "sites": 179,
+      "predicted": -9.127442850121085,
+      "avoid": {
+        "n": 2072,
+        "events": 1608,
+        "p": 0.7760617760617761
+      },
+      "assigned": {
+        "n": 2005,
+        "events": 1548,
+        "p": 0.772069825436409
+      },
+      "benefit": 3.991950625367058,
+      "ci": [
+        -19.52159780218668,
+        26.355521154881366
+      ]
+    },
+    "difference": 15.147136698563049,
+    "ci": [
+      -25.652838585839337,
+      55.79287870228742
+    ]
+  },
+  "heparin": {
+    "threshold": -2.6755294201948887,
+    "larger": {
+      "n": 3869,
+      "sites": 178,
+      "predicted": 14.367384848777894,
+      "avoid": {
+        "n": 1904,
+        "events": 1159,
+        "p": 0.6087184873949579
+      },
+      "assigned": {
+        "n": 1965,
+        "events": 1167,
+        "p": 0.5938931297709924
+      },
+      "benefit": 14.82535762396553,
+      "ci": [
+        -12.278527704658604,
+        38.7059841121276
+      ]
+    },
+    "smaller": {
+      "n": 3853,
+      "sites": 179,
+      "predicted": -15.358091264719588,
+      "avoid": {
+        "n": 1936,
+        "events": 1297,
+        "p": 0.6699380165289256
+      },
+      "assigned": {
+        "n": 1917,
+        "events": 1311,
+        "p": 0.6838810641627543
+      },
+      "benefit": -13.943047633828698,
+      "ci": [
+        -43.52728369283933,
+        19.508361271337748
+      ]
+    },
+    "difference": 28.768405257794228,
+    "ci": [
+      -16.20057112480743,
+      67.42107399173022
+    ]
+  }
+}

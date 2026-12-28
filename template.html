@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>MedTwin · AI + PK · 3D virtual patient lab</title>
+<style>%%STYLE%%</style>
+</head>
+<body>
+<header>
+ <div class="brand"><span class="logo"><svg width="33" height="33" viewBox="0 0 36 36" fill="none"><path d="M12 4h12v8h8v12h-8v8H12v-8H4V12h8z" fill="currentColor" opacity=".2"/><path d="M4 18h7l4-9 5.3 18 3.7-9h8" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span>Med<span>Twin</span></div>
+ <span class="divider"></span><span class="subtitle">Virtual patient lab <em>AI + PK</em></span>
+ <div class="spacer"></div>
+ <button id="newRecord" class="ghost" title="Create a fictional patient"><i data-icon="person"></i><span>New patient</span></button>
+ <button class="ghost" id="research"><i data-icon="flask"></i><span id="researchTitle">Clinical studies</span></button>
+ <button class="ghost" id="summary" aria-label="Trial summary"><i data-icon="pulse"></i><span>Trial summary</span></button>
+ <button class="ghost" id="about" title="Guide and sources" aria-label="Guide and sources"><i data-icon="book"></i><span>Guide &amp; sources</span></button>
+</header>
+<main>
+ <aside class="studyOnly studyLeft">
+  <div class="label row"><i data-icon="book"></i>Public studies</div>
+  <nav id="studyNav" aria-label="Public datasets"></nav>
+  <div id="studyControls"></div>
+ </aside>
+ <aside class="profile">
+  <div class="row"><span class="label row"><i data-icon="person"></i>Patient record</span><span class="spacer"></span><button id="resetCase" class="link" title="Reset case"><i data-icon="reset"></i>Reset</button></div>
+  <button id="editRecord" class="ghost"><i data-icon="adjust"></i><span>Edit demo</span></button>
+  <div id="caseRecord" hidden></div>
+  <div class="identity"><div class="avatar">AM</div><div><h2>Arun Menon</h2><span class="muted">68 years · Male · Fictional</span></div></div>
+  <section class="casepanel">
+   <h3><i data-icon="pulse"></i>Current conditions</h3>
+   <strong id="conditionName">Nonvalvular atrial fibrillation</strong>
+   <label class="field"><small>Creatinine clearance (CrCl)</small><select id="kidney">
+    <option value="100">100 mL/min · Normal</option><option value="65">65 mL/min · Mild impairment</option><option value="40" selected>40 mL/min · Moderate</option><option value="0">Unknown kidney function</option>
+   </select></label>
+   <label class="field"><small>Clinical scenario</small><select id="condition">
+    <option value="usual">Stable · Eligible for review</option><option value="bleed">Active GI bleeding</option><option value="liver">Advanced liver disease</option><option value="valve">Mechanical heart valve</option>
+   </select></label>
+  </section>
+  <section class="changes">
+   <h3><i data-icon="adjust"></i>History &amp; interactions</h3>
+   <label class="switch">Healed gastric ulcer<input type="checkbox" id="ulcer" checked><span></span></label>
+   <label class="switch">Current ibuprofen use<input type="checkbox" id="ibu" checked><span></span></label>
+   <label class="switch">More leafy greens<input type="checkbox" id="greens" checked><span></span></label>
+   <p id="medhistory"></p>
+  </section>
+  <section class="history">
+   <h3><i data-icon="pill"></i>Prior drug exposure</h3>
+   <label class="field"><small id="priorDrug">Simulated history</small><select id="history">
+     <option value="slow">Slower elimination</option><option value="usual">Typical elimination</option><option value="fast">Faster elimination</option><option value="none">No prior measurements</option>
+   </select></label>
+   <div id="priorGrid" class="values"></div>
+   <p id="priorNote">Simulated amounts in the body during an earlier, separate exposure.</p>
+  </section>
+ </aside>
+ <div class="middle">
+  <div class="viewer">
+   <div class="toolbar">
+    <label class="selectbox"><i data-icon="layers"></i><select id="layer" aria-label="Anatomy layer">
+     <option value="anatomy">All organs</option><option value="respiratory">Lungs &amp; airways</option><option value="vessels">Blood vessels</option><option value="bones">Skeleton</option><option value="muscles">Muscles</option><option value="digestive">Digestive system</option><option value="urinary">Urinary system</option><option value="nervous">Nervous system</option>
+    </select><i data-icon="down"></i></label>
+    <label class="selectbox organpick"><i data-icon="focus"></i><select id="organ" aria-label="Inspect an organ"><option value="">Inspect organ</option></select><i data-icon="down"></i></label>
+    <div class="spacer"></div>
+    <button id="toggleLabels" class="icon" title="Anatomy labels" aria-label="Anatomy labels" aria-pressed="true"><i data-icon="tag"></i></button>
+    <button id="expand" class="icon" title="Expand viewer" aria-label="Expand viewer" aria-pressed="false"><i data-icon="expand"></i></button>
+   </div>
+   <div id="stage">
+    <div class="rings"></div>
+    <canvas id="body3d" tabindex="0" aria-label="3D atlas. Drag or use the arrow keys to rotate. Scroll or use plus and minus to zoom."></canvas>
+    <img id="still" hidden alt="Rendered view of the anatomical model">
+    <svg id="leaders" aria-hidden="true"></svg><div id="tags"></div>
+    <div class="loading" id="loading">Loading anatomical model…</div>
+   </div>
+   <button id="microbox" hidden type="button" title="Switch between blood flow and the drug target"><canvas id="micro"></canvas><small><span id="microTitle">Blood cells &amp; fibrin · Illustration</span> ⇄</small></button>
+   <div class="controlbar">
+    <button id="home" class="icon" aria-label="Reset camera" title="Reset camera"><i data-icon="reset"></i></button>
+    <button id="full" class="slim"><i data-icon="body"></i><span>Full body</span></button>
+    <div class="spacer"></div>
+    <div id="hud" hidden></div><span class="hint" id="hint">Drag to rotate · Scroll to zoom</span>
+    <div class="spacer"></div>
+    <button id="minus" class="icon" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button>
+    <button id="plus" class="icon" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
+   </div>
+  </div>
+  <div id="studyBand" class="studyOnly">
+    <div class="row"><div class="label" id="studySubtitle"></div><span class="spacer"></span><button id="studyFocus" class="link"></button></div>
+    <div id="studyStats"></div>
+    <p id="studyCaption"></p>
+  </div>
+  <div class="player">
+   <div class="row playerhead"><span class="label" id="tracktitle">Medication journey</span><div class="spacer"></div><button class="link" id="speed" title="Playback speed">1× speed</button><button id="restart" title="Replay from the beginning" aria-label="Replay from the beginning" class="plain"><i data-icon="reset"></i></button></div>
+   <div class="row transport">
+    <button id="play" class="play" aria-label="Play" title="Play"><i data-icon="play"></i></button>
+    <div class="rail">
+     <button class="step" data-s="0"><div></div><span>Absorption</span></button>
+     <button class="step" data-s="1"><div></div><span>Processing</span></button>
+     <button class="step" data-s="2"><div></div><span>Action</span></button>
+     <button class="step" data-s="3"><div></div><span>Clearance</span></button>
+    </div>
+   </div>
+   <div class="timebar" id="timebar" hidden><output for="seek" id="hour"></output><input id="seek" aria-label="Hours after simulated administration" min="0" max="48" step="0.05" value="0" type="range"><span>48 h</span></div>
+   <button class="link" id="finished" hidden>View 48-hour results &amp; alternatives →</button>
+   <div id="info" aria-live="polite"><h3 id="explainTitle"></h3><p id="explain"></p></div>
+  </div>
+ </div>
+ <aside class="studyOnly studyRight">
+  <div id="studyResults" aria-live="polite"></div>
+  <button class="link" id="methodStudy"><i data-icon="book"></i>Methods &amp; evidence</button>
+ </aside>
+ <aside class="therapy">
+  <div class="row"><div class="label row"><i data-icon="pill"></i>Medication trial</div><span class="spacer"></span><button id="compare" class="link"><i data-icon="compare"></i>Compare</button></div>
+  <label class="drugbox"><div><small>Oral anticoagulant</small><select id="drug" aria-label="Select medication"></select></div><i data-icon="down"></i></label>
+  <p id="indication"></p>
+  <button id="give" class="primary"><i data-icon="play"></i><span>Give to twin</span></button>
+  <button class="notice" id="notice"><i data-icon="shield"></i><span></span><i data-icon="down"></i></button>
+  <button id="openLab" class="ghost"><i data-icon="book"></i>Safety &amp; report <b id="alertCount"></b></button>
+  <nav class="tabs" aria-label="Trial results">
+    <button type="button" data-panel="pk" aria-pressed="true">AI + PK</button><button data-panel="organs">Organs</button><button data-panel="review">Review</button>
+  </nav>
+  <div class="panel" id="pkPanel">
+   <div class="row pkheading"><h3 id="curveName">Systemic amount</h3><span class="spacer"></span><button class="link" id="method">Model info</button></div>
+   <p class="caption">Share of the input that will be absorbed</p>
+   <div id="plot"></div>
+   <div class="legend"><span id="legendTwin">Twin</span><span id="legendBase">Without history</span><span id="legendNet">AI estimate</span></div>
+   <div class="values stats" id="stats"></div>
+   <div id="pkFoot"><strong id="pkFootTitle"></strong><p id="pkFootBody"></p></div>
+   <button id="csv" class="link"><i data-icon="down"></i>Export 48-hour data</button>
+  </div>
+  <div class="panel" id="organsPanel" hidden>
+   <h3>Organ effects &amp; pathways</h3><p class="caption">Select a structure to inspect it. Flags indicate review points, never predicted injury.</p>
+   <div id="organGrid"></div>
+  </div>
+  <div class="panel" id="reviewPanel" hidden>
+   <div id="reviewText"></div>
+   <button class="link" id="moreCompare"><i data-icon="compare"></i>Compare all three options</button>
+  </div>
+  <div id="stopPanel" hidden role="alert"><h3>Simulation paused</h3><p id="stopText"></p><div id="stopExtra"></div><button class="link" id="resumeCase">Reset fictional case</button></div>
+ </aside>
+</main>
+<footer><span id="pkFooter">Synthetic AI training · Simplified pharmacokinetics · For education only</span><span class="studyOnly">Historical cohorts · Research only · No treatment recommendations</span><span>BodyParts3D © DBCLS · CC BY 4.0</span></footer>
+<dialog id="alertLab" aria-labelledby="labTitle">
+ <div class="dialogtop row"><div><small id="labCase"></small><h2 id="labTitle">Medication safety review</h2></div><span class="spacer"></span><button class="icon" id="closeLab" aria-label="Close safety review"><i data-icon="close"></i></button></div>
+ <nav aria-label="Safety review sections" class="caseTabs">
+  <button data-lab="findings">Case alerts</button><button data-lab="net">Explain AI</button><button data-lab="checks">Software checks</button>
+ </nav>
+ <label class="field labSelect"><small>Review a medicine</small><select id="labMedicine"></select></label>
+ <div id="labBody"></div>
+ <div class="caseFooter"><span>All three medicines · Fictional record<br>HTML download with Print to PDF</span><button class="primary" id="downloadReview">Download review</button></div>
+</dialog>
+<dialog id="caseEditor" aria-labelledby="editorTitle"></dialog>
+<dialog id="studyDialog">
+ <div class="row dialogtop"><h2>Study methods &amp; evidence</h2><div class="spacer"></div><button id="studyClose" class="icon" title="Close" aria-label="Close"><i data-icon="close"></i></button></div>
+ <div id="studyDetails"></div>
+</dialog>
+<dialog id="modal">
+ <div class="row dialogtop"><h2 id="modalTitle"></h2><div class="spacer"></div><button id="close" class="icon" title="Close" aria-label="Close"><i data-icon="close"></i></button></div>
+ <div id="report" hidden></div>
+ <div id="comparison" hidden></div>
+ <div id="notes" hidden>
+  <h3>Enter a fictional record</h3>
+  <p>Select <b>New patient</b> to start from blank or load an example. <b>Edit demo</b> copies the current demo settings into a new case. Choose only fictional values. Entries are used in this tab and discarded on reset or reload. Avoid names, contact information and identifiers. The CSV is a separate local download of the simulated curve, medicine and a few scenario flags.</p>
+  <p>The editable case uses the same generic male anatomical atlas for all profiles. The kidney reference comes from a supplied CrCl or the Cockcroft–Gault estimate using age, weight, sex and stable serum creatinine. These broad teaching bands do not predict individual exposure. Free text, doses, responses, INR, blood counts and liver tests can be compared with user-supplied limits for review only. Select structured medicines and allergies to enable the limited checks.</p>
+  <p>Only current or uncertain medicines are screened for selected overlaps. No dose timing, residual drug or switch is modelled. An unsupported case may still show general information. See <a href="https://www.sps.nhs.uk/monitorings/doacs-direct-oral-anticoagulants-monitoring/" target="_blank" rel="noopener noreferrer">renal monitoring guidance</a> and the medicine labels below.</p>
+  <h3>Safety, explanations and reports</h3>
+  <p>Open <b>Safety &amp; report</b> to review selected rule-based alerts, inspect the related organ and download a private, printable summary of all three options. Keep downloads out of shared folders. The original demo is mapped to the same fictional profile as Edit demo. The downloadable comparison uses reference PK for consistency. A colour indicates a review prompt only.</p>
+  <p>Under <b>Explain AI</b>, the optional experiment compares a synthetic earlier episode with a typical one. The resulting forecast does not replace the main reference curve. The separate study views explain fitted models only for supported examples. The 100 software cases check implementation against expected rules. Independent pharmacist validation is pending.</p>
+  <h3>How to run the simulation</h3>
+  <p>Choose a medicine and select <b>Give to twin</b>. Drag the body, pinch or scroll to zoom, and Shift-drag to pan. Pick a structure or label to pause and inspect it. Use <b>Back to journey</b> to return. Keyboard arrows rotate the focused canvas. + / − zoom and Escape closes the larger view. Devices without WebGL 2 use fixed images.</p>
+  <p>In the original demo each medicine is an independent trial. Every prior profile describes an earlier simulated exposure to that same drug under normal kidney function. The team is assumed to have confirmed eligibility for anticoagulation in the stable case. Active gastrointestinal bleeding, an unsupported condition or missing kidney function suspends the trial. The editable case never imports observations from the demo neural network.</p>
+  <h3 id="methodAnchor">What the simulation AI estimates</h3>
+  <p>Open <b>Clinical studies</b> for separate training experiments on public records and for published results from atrial fibrillation trials. Each dataset has its own population and endpoints. Those models never substitute for this fictional drug-exposure simulation.</p>
+  <p>A neural network estimates the share of one available input remaining in the systemic compartment at 24 and 48 hours. It learns corrections to a one-compartment model using three simulated observations from the earlier episode and current kinetic parameters. Without those observations the curve uses the reference model alone.</p>
+  <div id="netMetrics"></div>
+  <p>The simulator assumes that a person’s elimination tendency persists across episodes. That assumption makes prior measurements informative. The test covers synthetic fraction estimates only. The network has no training labels for bleeding, injury, stroke, therapeutic response or medicine choice.</p>
+  <h3>How to read the 48-hour chart</h3>
+  <p>The curve partitions a single unit of eventually absorbed drug into three parts. Some is awaiting absorption, some is in the body and the rest has been removed. It excludes the portion never absorbed. There are no milligrams, tissue concentrations, drug levels in blood tests or repeated doses. A smooth curve is fitted to the two AI estimates. The dashed curve omits history under the same kidney setting.</p>
+  <p>Reported exposure ratios refer to published area under the concentration–time curve (AUC) relative to normal renal function for the same medicine. This separate evidence cannot be derived from the unit-input plot or compared as potency across medicines. The apixaban simulation approximates half-life by scaling 12 h by the AUC ratio. Dabigatran uses published group half-lives. Warfarin uses an effective 40 h reference without renal scaling. INR is not estimated.</p>
+  <h3>What the 3D view represents</h3>
+  <p>Gold particles follow an illustrative oral route. Their brightness and movement highlight absorption, circulating amount or removal rate. Systemic amount refers to the whole body. All routes of elimination are combined. Amber markers flag review points. No structure has a computed tissue concentration or damage score.</p>
+  <p>Camera chapters compress 0–0.5, 0.5–1, 1–8 and 8–48 hours into equal playback intervals. Real processes overlap. The chapter boundaries are presentation choices. Select the Action inset to alternate between a generic blood vessel and a simplified target. The gold drug symbol approaches an illustrative protein representing factor Xa, thrombin or the liver enzyme VKORC1. The schematic does not model molecular structure, binding strength, inhibition percentage or clotting response. The heart and lung motion, colours and pathway are illustrative.</p>
+  <p><b>For education only.</b> Comparative prompts use explicit clinical rules and population evidence. This prototype has no clinical validation, comprehensive contraindication screening, personalised treatment ranking or dose selection. A clinician must evaluate actual treatment choices.</p>
+  <h3>Clinical sources</h3>
+  <div id="references"></div>
+  <h3>Model and credits</h3>
+  <p>Male anatomical model from <a href="https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/" target="_blank" rel="noopener">BodyParts3D © The Database Center for Life Science</a> via <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Adapted with surface smoothing, anatomical selections, new materials, labels, motion and illustrative paths.</p>
+  <p>Additional lung surfaces from Kristen Browne and Heidi Schlehlein (2024), <a href="https://doi.org/10.48539/HBM532.KLZD.394" target="_blank" rel="noopener">3D Reference Organ for Lung, Male v1.4</a>, <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP Human Reference Atlas</a>, CC BY 4.0. Derived from the National Library of Medicine Visible Human Male. The segments were selected, resized, approximately aligned to the torso, recoloured and animated for teaching.</p>
+  <details><summary>Full attribution and software licences</summary><pre>%%LICENSES%%</pre></details>
+ </div>
+</dialog>
+<script id="lungs" type="application/json">%%LUNG%%</script>
+<script id="atlas" type="application/octet-stream">%%BODY%%</script>
+<script id="drugs" type="application/json">%%DATA%%</script>
+<script id="fallback" type="application/json">%%VIEWS%%</script>
+<script>%%APP%%</script>
+</body></html>

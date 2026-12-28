@@ -1,0 +1,153 @@
+/* Patient record, review and comparison */
+#newRecord{color:#06252d;background:var(--accent);border-color:transparent;font-weight:640}
+#newRecord:hover{background:#a1f2e4}
+.research #newRecord,.caseActive .profile>.identity,.caseActive .profile>section{display:none}
+#editRecord{width:100%;margin-top:14px;border-color:#346372;color:#90e4db;background:#133040;padding:7px}
+#editRecord:hover{background:#1c414f}
+#editRecord i svg,#newRecord i svg{width:17px;height:17px}
+#caseRecord{min-width:0}
+.caseBio{margin-top:18px}
+.caseBio small,.caseDrugGrid article h3 span,#caseEditor .dialogtop small{color:var(--accent)}
+.caseBio h2{font-size:21px}
+.renalCard,#calculation,.caseStrip{border-radius:9px;border:1px solid #2a535f;background:linear-gradient(120deg,#153644,#112438);padding:13px;margin:14px 0}
+.renalCard strong,#calculation strong{font-size:18px;color:#83efdb}
+#caseRecord h3{font-size:13.5px;margin:14px 0 6px;border-top:1px solid var(--line);padding-top:13px}
+#caseRecord p{color:#bccee0;line-height:1.4}
+#caseRecord,.caseBreakdown{overflow-wrap:anywhere}
+#quickCompare{height:37px;font-size:13px;margin:14px 0 0}
+.rxLine{margin-top:9px}
+.rxLine>div,.caseLabs>div,.caseStrip{display:flex;align-items:baseline;gap:6px;justify-content:space-between;flex-wrap:wrap}
+.rxLine b{font-size:13px;font-weight:560}
+.rxLine span{color:var(--accent);font-size:11.5px}
+.rxLine p,#caseRecord .rxLine p{font-size:12px;margin:1px 0;color:#9bb2c6}
+.caseLabs{margin:6px 0;font-size:12px;color:#a9bed4}
+.caseLabs>div{padding:4px 0;border-bottom:1px solid #253a4f}
+.caseLabs dd{color:var(--ink);margin:0;font-variant-numeric:tabular-nums}
+.caseList{margin:7px 0 10px;padding:0 0 0 16px;color:#ceddea;font-size:13px;line-height:1.4}
+.caseList li+li{margin-top:6px}
+.caseList li::marker{color:#f3bf75}
+.caseStrip{align-items:center;padding:15px 16px}
+.caseStrip strong{font-size:16px}
+.caseStrip p{margin:4px 0 0;color:#b2c9de;font-size:12px}
+.caseStrip .ghost{flex-shrink:0}
+.caseBreakdown{border:1px solid var(--line);padding:12px 14px;border-radius:8px}
+.caseBreakdown summary{color:var(--accent);cursor:pointer}
+.sharedReview{margin:12px 0;padding:10px 13px}.sharedReview .caseList li+li{margin-top:4px}
+.sharedReview .caseList{color:#f1dfc8;margin-bottom:0;font-size:12.5px}
+#modal:has(.caseDrugGrid):has(#comparison:not([hidden])){width:min(1050px,96%)}
+.caseDrugGrid{margin-top:15px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.miniCurve{margin:0 0 4px}
+.miniCurve svg{width:100%;max-height:76px}
+.miniCurve>div{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.miniCurve b{color:var(--ink);font-size:14px;margin-left:4px;font-weight:580}
+.caseDrugGrid .caseDrug{background:#122438;border-color:#335268;min-width:0}
+.caseDrugGrid .halt{border-color:#775149}
+.caseStatus{border-bottom:1px solid #334e60;font-size:12.5px;padding-bottom:11px;color:var(--accent)}
+.caseDrugGrid .halt .caseStatus,.caseDrugGrid p.reason{color:#ffb9a8}
+.caseDrugGrid h3{gap:6px;flex-wrap:wrap}
+.caseDrugGrid article h3 span{font-size:10px;border:1px solid #30766b;border-radius:4px;padding:1px 4px}
+.caseDrugGrid article small{margin-top:10px;color:#9dbcdc}
+.caseDrugGrid .caseList:empty{display:none}
+.caseDrugGrid article a{font-size:12px}
+.caseDrugGrid .primary{margin-top:12px;padding:0 7px;font-size:13px}
+.caseDrugGrid .caseList{margin-top:4px}
+#caseEditor{width:min(865px,96vw);max-width:none;max-height:95dvh;overflow:hidden}
+#caseEditor[open]{display:flex;flex-direction:column}
+#caseEditor .dialogtop{padding:15px 24px;flex-shrink:0}
+#caseEditor .dialogtop small{font-size:10px}
+#caseCancel{font-size:24px;line-height:1}
+.caseTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 20px;background:#102135;border-bottom:1px solid #2f4458;flex-shrink:0}
+.caseTabs button{border-bottom:2px solid transparent;padding:13px 4px;font-size:14px;color:#b2c4d6}
+.caseTabs button b{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;font-size:12px;background:#21394d}
+.caseTabs button[aria-pressed="true"]{border-color:#5dd6c0;color:#83efdf;font-weight:600}
+.caseTabs button[aria-pressed="true"] b{background:#29625f;color:#c5fff3}
+#caseScroll{padding:14px 24px 21px;overflow:auto;overscroll-behavior:contain;min-height:0}
+.caseActions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.caseActions button{font-size:12px}
+.caseActions>div{max-width:490px}
+.casePage{min-height:322px}
+.casePage h3{font-size:15px;margin:19px 0 7px;color:#d5edff}
+.casePage p{font-size:12.5px;margin:5px 0 10px;color:#aac0d8}
+.caseGrid,.caseChecks{display:grid;gap:12px 16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.caseGrid.three,.caseChecks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.caseGrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.caseGrid .wide{grid-column:1/-1}
+.caseField{display:grid;gap:6px;font-size:12px;color:#b4cce1;grid-template-rows:auto 38px;align-items:end}
+.caseField input,.caseField select{font:inherit;font-size:14px;border:1px solid #39526a;background:#0b192b;color:var(--ink);border-radius:7px;height:38px;padding:6px 9px;width:100%;min-width:0}
+.caseField input::placeholder{color:#7c92aa;font-size:13px}
+.caseField input:focus,.caseField select:focus,.checkItem input:focus-visible{outline:2px solid #68dfcb;outline-offset:1px}
+.caseField input:user-invalid,.caseField select:user-invalid{border-color:#eb957f}
+.caseChecks{gap:7px}
+.checkItem{display:flex;gap:9px;align-items:center;border:1px solid #283e52;background:#132538;padding:7px 9px;border-radius:6px;font-size:12.5px;cursor:pointer;min-height:36px;color:#c8dbea;line-height:1.3}
+.checkItem input{width:15px;height:15px;margin:0;accent-color:#62e0ce;flex:none}
+.checkItem:has(:checked){background:#123c43;border-color:#347672;color:#c1f6ef}
+.checkItem:has(#conditionFlag-bleed:checked){border-color:#a45649;background:#4b2429;color:#ffcabe}
+.checkItem:hover{border-color:#4e888b}
+#otherConditionBox,#otherAllergyBox{margin-top:10px}
+.rxRow{border:1px solid #32485e;border-radius:10px;margin-top:13px;padding:14px;background:#13273b}
+.rxRow>.row{margin-bottom:10px}
+.rxRow b{font-size:13px;color:#98f3e1}
+.rxRow .link{color:#ffbca9;font-size:12px}
+#rxRows:empty:after{content:'No medicines recorded. Add prior and current use, including over-the-counter products.';display:block;color:var(--muted);padding:36px 10px;text-align:center;border:1px dashed #365167;border-radius:8px;font-size:13px}
+.rxIntro{margin:19px 0 7px}.rxIntro h3{margin:0}
+#addAgain{margin:16px 0 6px}
+#calculation{margin-top:15px;padding:11px 14px}
+#calculation span{font-size:12px;color:#b3e1e1}
+#calculation p{font-size:12px;margin:5px 0 0}
+.caseFooter{padding:14px 24px;border-top:1px solid #314558;gap:12px;background:#102236;flex-shrink:0}
+.caseFooter .primary{padding:10px 18px;height:auto;margin:0;width:auto}
+.caseFooter .muted{font-size:12.5px}
+body:has(#caseEditor[open]){overflow:hidden}
+@media(min-width:981px){
+ .caseActive #caseRecord h3{padding-top:10px;margin:11px 0 6px}
+ .caseActive #caseRecord .caseLabs>div{padding:3px 0}
+ .caseActive .profile{max-height:max(735px,calc(100dvh - 108px));overflow-y:auto}
+ .caseActive .therapy{max-height:max(735px,calc(100dvh - 108px));overflow-y:auto}
+ .caseActive #caseRecord .recordSections>p:last-child{font-size:11.7px}
+}
+@media(max-width:1130px){header .subtitle,header .divider{display:none}}
+@media(max-width:980px){
+ #caseRecord{grid-column:1/-1}
+ .caseActive #caseRecord .recordSections{max-height:300px;overflow:auto}
+ #editRecord{margin:0}
+}
+@media(max-width:745px){
+ #caseEditor[open]{max-height:100dvh;height:100dvh;width:100%;margin:0;border:0;border-radius:0;max-width:100%;inset:0}
+ #caseScroll{flex:1;padding:13px 14px}
+ #caseEditor .dialogtop,.caseFooter{padding:12px 14px}
+ .caseActions{gap:7px 18px}.caseActions>div{width:100%;max-width:none}.caseActions .spacer,.caseFooter .muted{display:none}
+ .caseTabs{padding:0 8px}.caseTabs button{font-size:12.5px;gap:4px}
+ .caseTabs button b{height:19px;width:19px;flex-shrink:0;font-size:10px}
+ .caseGrid,.caseGrid.four,.caseGrid.three,.caseChecks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .checkItem{padding:7px;font-size:12px}
+ .caseChecks{gap:5px}
+ .caseField input,.caseField select{font-size:16px;min-width:0}
+ .caseGrid:first-child,.rxRow .caseGrid{grid-template-columns:1fr}
+ .caseFooter{gap:6px;padding:10px 10px max(12px,env(safe-area-inset-bottom))}
+ .caseFooter button,.caseFooter .primary{padding:10px;font-size:12.5px}
+ .caseDrugGrid{grid-template-columns:1fr}
+ .caseStrip .ghost{margin-top:4px}
+ #editRecord{margin-top:12px}
+ #newRecord{font-size:12px;padding:7px 9px}
+ #newRecord i{display:none}
+ #caseRecord h2{font-size:18px}
+ #comparison{padding:5px 13px 16px}
+}
+@media(max-width:595px){
+ .logo{display:none}header #summary span,header #summary i+span{display:none}header #summary i{display:block}
+ header{padding-inline:9px;gap:5px}header .brand{font-size:18px}
+ #research,#about,#newRecord,#summary{padding:7px 6px;font-size:11px;flex-shrink:0}
+ .caseTabs button b{display:none}
+}
+@media(max-width:410px){
+ header .brand{font-size:16px;letter-spacing:-.6px}
+ header{padding-inline:6px;gap:4px}header .spacer{display:none}
+ header #newRecord{margin-left:auto}header i svg{width:15px;height:15px}
+ .caseFooter button,.caseFooter .primary{padding:9px 7px;font-size:12px}
+ .caseGrid:not(.four){grid-template-columns:1fr}
+}
+@media(max-width:358px){
+ body:not(.research) header .brand{display:none}
+ header #newRecord{margin-left:0;margin-right:auto}
+ .caseTabs button{font-size:11.5px}
+}

@@ -1,0 +1,6 @@
+* -text
+*.png binary
+*.pdf binary
+*.json linguist-generated=true
+Patient-Twin-3D.html linguist-generated=true
+validation/reviewer.html linguist-generated=true

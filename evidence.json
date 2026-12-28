@@ -1,0 +1,116 @@
+[
+  {
+    "id": "apixaban",
+    "name": "Apixaban",
+    "brand": "Eliquis",
+    "indication": "Reduces the risk of stroke and systemic embolism in adults with nonvalvular atrial fibrillation.",
+    "mechanism": "Blocks factor Xa, reducing the production of thrombin and slowing clot formation.",
+    "elimination": "Kidneys, bile and the intestine all contribute to clearance.",
+    "caution": "Ibuprofen can increase bleeding risk with apixaban. The prior stomach ulcer adds a reason to review recent ibuprofen use.",
+    "food": "Food does not change how much apixaban reaches the bloodstream from the intact tablet.",
+    "evidence": [
+      {
+        "label": "Eliquis · DailyMed prescribing information",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a454cd24-0c6d-46e8-b1e4-197388606175"
+      },
+      {
+        "label": "Ibuprofen · stomach bleeding warning",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd3060a5-3b90-42e4-89cd-3b620859045f"
+      }
+    ],
+    "stages": [
+      {
+        "title": "Tablet absorption",
+        "body": "The tablet releases apixaban into the digestive tract. Some of the drug crosses the gut lining and enters the blood."
+      },
+      {
+        "title": "Liver processing",
+        "body": "Blood from the gut passes through the liver. Enzymes including CYP3A4 break down part of the drug. Apixaban is already active."
+      },
+      {
+        "title": "Factor Xa inhibition",
+        "body": "In the blood, apixaban blocks factor Xa. This reduces thrombin production, slowing clot formation and increasing the potential for bleeding."
+      },
+      {
+        "title": "Kidneys and bowel",
+        "body": "The kidneys clear some apixaban into urine. Bile and direct intestinal secretion also carry it into the bowel."
+      }
+    ]
+  },
+  {
+    "id": "warfarin",
+    "name": "Warfarin",
+    "brand": "Coumadin",
+    "indication": "Helps prevent stroke and other complications from blood clots associated with atrial fibrillation.",
+    "mechanism": "Limits vitamin K recycling in the liver, reducing production of functional clotting factors.",
+    "elimination": "The liver breaks down warfarin. The kidneys remove its breakdown products in urine.",
+    "caution": "Ibuprofen can increase bleeding risk with warfarin. The prior stomach ulcer matters when reviewing this combination.",
+    "food": "A large change in dietary vitamin K can alter the response to warfarin and affect the INR blood test.",
+    "evidence": [
+      {
+        "label": "Warfarin sodium · DailyMed prescribing information",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51e98fb6-ba76-497e-95d8-fe895ef0b7ed"
+      },
+      {
+        "label": "Ibuprofen · stomach bleeding warning",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd3060a5-3b90-42e4-89cd-3b620859045f"
+      }
+    ],
+    "stages": [
+      {
+        "title": "Tablet absorption",
+        "body": "The tablet releases warfarin. Nearly all of the drug crosses the digestive tract lining into the blood."
+      },
+      {
+        "title": "Portal blood flow",
+        "body": "Portal blood carries absorbed warfarin to the liver, where it acts on the vitamin K cycle. Liver enzymes also break down the drug."
+      },
+      {
+        "title": "Clotting factor production",
+        "body": "Warfarin limits vitamin K recycling in the liver. As existing clotting factors turn over, fewer functional factors replace them. Bleeding risk rises."
+      },
+      {
+        "title": "Metabolite clearance",
+        "body": "The kidneys remove warfarin breakdown products in urine. Very little unchanged warfarin leaves the body this way."
+      }
+    ]
+  },
+  {
+    "id": "dabigatran",
+    "name": "Dabigatran",
+    "brand": "Pradaxa",
+    "indication": "Reduces the risk of stroke and systemic embolism in adults with nonvalvular atrial fibrillation.",
+    "mechanism": "Directly blocks thrombin, reducing the formation of fibrin strands that help hold a blood clot together.",
+    "elimination": "The kidneys clear most circulating dabigatran. Reduced kidney function can increase exposure.",
+    "caution": "Ibuprofen use and the ulcer history warrant a bleeding-risk review. Kidney function is also important for dabigatran clearance.",
+    "food": "A high-fat meal can delay peak blood levels without changing overall absorption from the capsule.",
+    "evidence": [
+      {
+        "label": "Pradaxa · DailyMed prescribing information",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=80637981-d5a7-48cb-b7b2-f50807a8ab20"
+      },
+      {
+        "label": "Ibuprofen · stomach bleeding warning",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd3060a5-3b90-42e4-89cd-3b620859045f"
+      }
+    ],
+    "stages": [
+      {
+        "title": "Capsule absorption",
+        "body": "The capsule contains dabigatran etexilate, an inactive precursor. A portion crosses the gut lining."
+      },
+      {
+        "title": "Activation by enzymes",
+        "body": "As the drug travels from the gut through the liver, enzymes called esterases convert the precursor into active dabigatran."
+      },
+      {
+        "title": "Thrombin inhibition",
+        "body": "Dabigatran blocks thrombin in the blood. Less fibrin forms to stabilise a clot, and bleeding risk rises."
+      },
+      {
+        "title": "Kidney clearance",
+        "body": "The kidneys remove most circulating dabigatran in urine. Reduced kidney function can leave more active drug in the blood."
+      }
+    ]
+  }
+]

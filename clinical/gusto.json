@@ -1,0 +1,149 @@
+{
+  "title": "GUSTO-I",
+  "endpoint": "All-cause death by day 30 after acute myocardial infarction",
+  "source": "https://github.com/jszymon/uplift_sklearn_data/releases/download/GUSTO/GUSTO.csv.gz",
+  "sha256": "0f9ce4c74769ccc110bebe6a1f8beaee255c4b49811d8fea2e6eac0397da8bd9",
+  "paper": "https://doi.org/10.1056/NEJM199309023291001",
+  "n": 40830,
+  "events": 2851,
+  "trainN": 32664,
+  "testN": 8166,
+  "trainEvents": 2280,
+  "testEvents": 571,
+  "seed": 20031993,
+  "metrics": {
+    "prevalence": {
+      "auc": 0.5,
+      "brier": 0.0650347141055285,
+      "predicted": 0.06980161645848641,
+      "observed": 0.06992407543472937
+    },
+    "arm": {
+      "auc": 0.5157334590804855,
+      "brier": 0.06501834153272923,
+      "predicted": 0.06980099823041697,
+      "observed": 0.06992407543472937
+    },
+    "clinical": {
+      "auc": 0.8188953927427137,
+      "brier": 0.05599416703776548,
+      "predicted": 0.0678483330456672,
+      "observed": 0.06992407543472937
+    },
+    "model": {
+      "auc": 0.8190219853830465,
+      "brier": 0.05589370843802102,
+      "predicted": 0.06781211213397323,
+      "observed": 0.06992407543472937
+    }
+  },
+  "arms": [
+    {
+      "id": "SK",
+      "label": "Streptokinase (pooled)",
+      "n": 20162,
+      "events": 1475,
+      "rate": 0.07315742485864497,
+      "low": 0.06964386520202749,
+      "high": 0.0768336058647036
+    },
+    {
+      "id": "SK+tPA",
+      "label": "Streptokinase + tPA",
+      "n": 10320,
+      "events": 723,
+      "rate": 0.07005813953488373,
+      "low": 0.0652918996373239,
+      "high": 0.07514433861795744
+    },
+    {
+      "id": "tPA",
+      "label": "Accelerated tPA",
+      "n": 10348,
+      "events": 653,
+      "rate": 0.06310398144568999,
+      "low": 0.05857934189757934,
+      "high": 0.06795287597217874
+    }
+  ],
+  "cases": [
+    {
+      "label": "58 years, Killip I",
+      "description": "Fictional male, 58 years, Inferior MI, Killip I, pulse 72 bpm, systolic BP 135 mmHg, no prior MI, hypertension or diabetes.",
+      "fictional": true,
+      "baseline": {
+        "age": 58,
+        "sex": "male",
+        "pulse": 72,
+        "sysbp": 135,
+        "htn": 0,
+        "dia": 0,
+        "pmi": 0,
+        "Killip": "I",
+        "miloc": "Inferior"
+      },
+      "predictions": {
+        "SK": 0.013529310984663213,
+        "SK+tPA": 0.012664288884851375,
+        "tPA": 0.01112445261526479
+      }
+    },
+    {
+      "label": "74 years, Killip II",
+      "description": "Fictional male, 74 years, Anterior MI, Killip II, pulse 94 bpm, systolic BP 110 mmHg, prior MI, hypertension and diabetes.",
+      "fictional": true,
+      "baseline": {
+        "age": 74,
+        "sex": "male",
+        "pulse": 94,
+        "sysbp": 110,
+        "htn": 1,
+        "dia": 1,
+        "pmi": 1,
+        "Killip": "II",
+        "miloc": "Anterior"
+      },
+      "predictions": {
+        "SK": 0.4545311852449429,
+        "SK+tPA": 0.43798890975480526,
+        "tPA": 0.4059998272903918
+      }
+    }
+  ],
+  "cleaning": {
+    "pulse": {
+      "nonpositive": 4,
+      "median": 74.0
+    },
+    "sysbp": {
+      "nonpositive": 6,
+      "median": 130.0
+    }
+  },
+  "model": {
+    "intercept": -5.3420636278584395,
+    "coefficients": {
+      "age": 0.07553505994502323,
+      "female": 0.3087856342125255,
+      "pulse": 0.015568140098252444,
+      "sysbp": -0.03636631144782921,
+      "pulseAbove80": 0.004611449634599333,
+      "sbpAbove120": 0.030686734159076558,
+      "diabetes": 0.26037485792283394,
+      "hypertension": 0.18821011910355012,
+      "previousMI": 0.4231219574533009,
+      "anterior": 0.5664886188233041,
+      "otherLocation": 0.3910753097794824,
+      "killipII": 0.6042233239748951,
+      "killipIII": 1.195897523358712,
+      "killipIV": 1.9283746288376622,
+      "combined": -0.0669488835800577,
+      "accelerated": -0.19814776612107216
+    },
+    "link": "logit",
+    "reference": "SK",
+    "penalty": 1.0,
+    "trainedOn": "training split only"
+  },
+  "warning": "Historical MI prognosis in an anonymized research extract. No individualized causal effects, organ toxicity, prescribing choices or direct oral anticoagulant outcomes."
+}

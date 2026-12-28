@@ -1,0 +1,355 @@
+{
+  "source": "VitalDB",
+  "url": "https://api.vitaldb.net/",
+  "license": "CC BY 4.0",
+  "attribution": "VitalDB, Seoul National University Hospital, Lee et al. (2022). Filtered and modelled.",
+  "sourceSHA256": {
+    "cases": "d74684b4794b5095c32ca607ab5d6b1f8d04f888a607f4fd48470c8ffe885a0b",
+    "labs": "c6e84fb397afe8182a7e6cc3aac6b34502d6ac0fadf1abf0ef643cc8bd50ea8b"
+  },
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "endpoint": "Measured creatinine rise 6 to 48 hours after anesthesia ends",
+  "definition": "At least 1.5 times dated pre-anesthesia creatinine, or +0.3 mg/dL with samples at most 48 h apart.",
+  "population": "Adults with one recorded non-transplant surgery, baseline creatinine below 4 mg/dL and paired measurements.",
+  "limitations": "Single center. Selective testing and confounding by indication. No diagnosis, drug attribution or treatment ranking.",
+  "flow": {
+    "source_cases": 6388,
+    "source_people": 6090,
+    "lab_rows": 928448,
+    "single_surgery": 5853,
+    "adult_valid_time": 5775,
+    "non_transplant": 5429,
+    "conflicting_creatinine_rows_removed": 10,
+    "recent_baseline": 3011,
+    "baseline_under_4": 2949,
+    "eligible": 2267,
+    "missing_followup": 682,
+    "events": 54,
+    "ratio_events": 42,
+    "absolute_events": 21,
+    "pair_within_48h": 907,
+    "repeated_followup": 1032
+  },
+  "selection": {
+    "measured": {
+      "n": 2267,
+      "meanAge": 60.98411998235554,
+      "emergency": 0.1027790030877812,
+      "diabetes": 0.12483458314953683,
+      "meanBaselineCr": 0.8488751654168504
+    },
+    "no_followup": {
+      "n": 682,
+      "meanAge": 56.06891495601173,
+      "emergency": 0.16715542521994134,
+      "diabetes": 0.07038123167155426,
+      "meanBaselineCr": 0.7893695014662757
+    }
+  },
+  "exposures": {
+    "propofol_bolus": 565,
+    "fentanyl": 227,
+    "rocuronium": 2234,
+    "ephedrine": 1140,
+    "phenylephrine": 372
+  },
+  "validation": {
+    "folds": [
+      {
+        "n": 454,
+        "events": 11
+      },
+      {
+        "n": 454,
+        "events": 11
+      },
+      {
+        "n": 454,
+        "events": 11
+      },
+      {
+        "n": 453,
+        "events": 11
+      },
+      {
+        "n": 452,
+        "events": 10
+      }
+    ],
+    "seed": 47319,
+    "bootstrap": 1000,
+    "ridge": 20.0,
+    "subjectOverlap": 0
+  },
+  "performance": {
+    "baseline": {
+      "auroc": 0.623094174156081,
+      "brier": 0.023176340147063323,
+      "predicted": 0.023863573681177485,
+      "observed": 0.023820026466696075,
+      "calibrationIntercept": -0.5782605841624019,
+      "calibrationSlope": 0.8405569715088881,
+      "calibrationQuintiles": [
+        {
+          "n": 454,
+          "events": 8,
+          "predicted": 0.012729564071147444,
+          "observed": 0.01762114537444934
+        },
+        {
+          "n": 454,
+          "events": 5,
+          "predicted": 0.016633371485740133,
+          "observed": 0.011013215859030838
+        },
+        {
+          "n": 453,
+          "events": 9,
+          "predicted": 0.02087013210784157,
+          "observed": 0.019867549668874173
+        },
+        {
+          "n": 453,
+          "events": 11,
+          "predicted": 0.025164719545892385,
+          "observed": 0.024282560706401765
+        },
+        {
+          "n": 453,
+          "events": 21,
+          "predicted": 0.04396062029417422,
+          "observed": 0.046357615894039736
+        }
+      ],
+      "auroc95": [
+        0.5505181139345413,
+        0.7055462129818594
+      ],
+      "brier95": [
+        0.017011789804616925,
+        0.02948943531430403
+      ]
+    },
+    "duration": {
+      "auroc": 0.6880052216699303,
+      "brier": 0.022957842381129818,
+      "predicted": 0.023880039753527184,
+      "observed": 0.023820026466696075,
+      "calibrationIntercept": 0.18631498173674516,
+      "calibrationSlope": 1.0538101140133744,
+      "calibrationQuintiles": [
+        {
+          "n": 454,
+          "events": 2,
+          "predicted": 0.0093201299232863,
+          "observed": 0.004405286343612335
+        },
+        {
+          "n": 454,
+          "events": 7,
+          "predicted": 0.014262121550191121,
+          "observed": 0.015418502202643172
+        },
+        {
+          "n": 453,
+          "events": 7,
+          "predicted": 0.019266930627623823,
+          "observed": 0.01545253863134658
+        },
+        {
+          "n": 453,
+          "events": 18,
+          "predicted": 0.026649013257403098,
+          "observed": 0.039735099337748346
+        },
+        {
+          "n": 453,
+          "events": 20,
+          "predicted": 0.04995537609794744,
+          "observed": 0.04415011037527594
+        }
+      ],
+      "auroc95": [
+        0.621015944983697,
+        0.7538020235692414
+      ],
+      "brier95": [
+        0.016866566676451634,
+        0.029069611167022582
+      ]
+    },
+    "treatment": {
+      "auroc": 0.7021221402152266,
+      "brier": 0.02292298905732816,
+      "predicted": 0.02386405973407652,
+      "observed": 0.023820026466696075,
+      "calibrationIntercept": -0.12560595028537566,
+      "calibrationSlope": 0.9643255454223687,
+      "calibrationQuintiles": [
+        {
+          "n": 454,
+          "events": 1,
+          "predicted": 0.008343356371859234,
+          "observed": 0.0022026431718061676
+        },
+        {
+          "n": 454,
+          "events": 7,
+          "predicted": 0.012998839261015159,
+          "observed": 0.015418502202643172
+        },
+        {
+          "n": 453,
+          "events": 8,
+          "predicted": 0.01792249487486942,
+          "observed": 0.017660044150110375
+        },
+        {
+          "n": 453,
+          "events": 16,
+          "predicted": 0.02543889777536203,
+          "observed": 0.03532008830022075
+        },
+        {
+          "n": 453,
+          "events": 22,
+          "predicted": 0.05467495745976082,
+          "observed": 0.04856512141280353
+        }
+      ],
+      "auroc95": [
+        0.640541892516873,
+        0.7627485877506077
+      ],
+      "brier95": [
+        0.016859087413753564,
+        0.02913370650618922
+      ]
+    },
+    "prevalenceOnly": {
+      "brier": 0.02325303473853642
+    }
+  },
+  "differences": {
+    "treatmentMinusBaseline": {
+      "auroc": 0.07902796605914553,
+      "brier": -0.0002533510897351626,
+      "auroc95": [
+        -0.0010524707362080546,
+        0.15422971640624233
+      ],
+      "brier95": [
+        -0.0006620595917353701,
+        0.00012426038222474446
+      ]
+    },
+    "treatmentMinusDuration": {
+      "auroc": 0.014116918545296286,
+      "brier": -3.485332380165698e-05,
+      "auroc95": [
+        -0.02275001793714492,
+        0.05135685117066636
+      ],
+      "brier95": [
+        -0.00024877549411055934,
+        0.00016902808994914947
+      ]
+    }
+  },
+  "models": {
+    "baseline": {
+      "intercept": -4.000608544359289,
+      "coefficients": {
+        "age_years": -0.006503476716355525,
+        "male": 0.5494854706589118,
+        "hypertension": 0.2797298485691072,
+        "diabetes": 0.245748465280356,
+        "emergency": 0.4901739406106433,
+        "asa_3_or_4": 0.8128538839464681,
+        "asa_missing": -1.0088451446461981,
+        "log_creatinine": -0.2628209944854023,
+        "hours_from_baseline": -0.0008082337156363584
+      }
+    },
+    "duration": {
+      "intercept": -4.942831474635731,
+      "coefficients": {
+        "age_years": -0.009059433637460815,
+        "male": 0.4856119857294795,
+        "hypertension": 0.24095672358812797,
+        "diabetes": 0.2021189186290275,
+        "emergency": 0.5831411648986736,
+        "asa_3_or_4": 0.8508381599093817,
+        "asa_missing": -1.0029311322140495,
+        "log_creatinine": -0.22398074124772566,
+        "hours_from_baseline": -0.0019917975851935195,
+        "log_anesthesia_hours": 0.921832669692728
+      }
+    },
+    "treatment": {
+      "intercept": -3.965048822116477,
+      "coefficients": {
+        "age_years": -0.009212598372313469,
+        "male": 0.49355715802295125,
+        "hypertension": 0.2282775850754827,
+        "diabetes": 0.11519483661550269,
+        "emergency": 0.5402451832567434,
+        "asa_3_or_4": 0.7856748489460379,
+        "asa_missing": -1.0391825367778502,
+        "log_creatinine": -0.2594712068256716,
+        "hours_from_baseline": -0.001584006779620617,
+        "log_anesthesia_hours": 0.7518943278399025,
+        "propofol_bolus": 0.3047345557387775,
+        "fentanyl": -0.7953774436051397,
+        "rocuronium": -0.8765950158818991,
+        "ephedrine": -0.09838862990903677,
+        "phenylephrine": 0.603272576157747
+      }
+    }
+  },
+  "examples": [
+    {
+      "label": "Fictional surgery A",
+      "age": 45,
+      "male": 0,
+      "hypertension": 0,
+      "diabetes": 0,
+      "emergency": 0,
+      "asa": 1,
+      "creatinine": 0.7,
+      "hoursFromBaseline": 24,
+      "anesthesiaHours": 2,
+      "drugs": [
+        "propofol_bolus",
+        "rocuronium"
+      ],
+      "probabilities": {
+        "baseline": 0.01450113657729154,
+        "duration": 0.009198670323405057,
+        "treatment": 0.012422175756865715
+      }
+    },
+    {
+      "label": "Fictional surgery B",
+      "age": 72,
+      "male": 1,
+      "hypertension": 1,
+      "diabetes": 1,
+      "emergency": 1,
+      "asa": 3,
+      "creatinine": 1.2,
+      "hoursFromBaseline": 18,
+      "anesthesiaHours": 4,
+      "drugs": [
+        "rocuronium",
+        "ephedrine",
+        "phenylephrine"
+      ],
+      "probabilities": {
+        "baseline": 0.1040201402030941,
+        "duration": 0.11596572247256623,
+        "treatment": 0.1334734910974317
+      }
+    }
+  ]
+}

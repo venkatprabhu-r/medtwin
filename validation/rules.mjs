@@ -1,0 +1,36 @@
+// Frozen software endpoints, maintained separately from the code under test.
+export const definitions={
+ ACTIVE_BLEED:['urgent','Active bleeding'],
+ NO_AF:['hold','Atrial fibrillation unconfirmed'],
+ VALVE:['hold','Valve exclusion'],
+ PREGNANCY:['hold','Pregnancy'],
+ LIVER_DISEASE:['hold','Advanced liver disease'],
+ RENAL_UNSTABLE:['hold','Unstable kidney function or dialysis'],
+ RENAL_MISSING:['hold','Kidney input unavailable'],
+ RENAL_RANGE:['hold','Kidney function outside model range'],
+ UNRECONCILED:['hold','Unconfirmed history'],
+ ALLERGY:['hold','Allergy to proposed medicine'],
+ ALLERGY_UNKNOWN:['hold','Unresolved allergy'],
+ ANTICOAGULANT_OVERLAP:['hold','Possible anticoagulant overlap'],
+ UNKNOWN_DRUG:['hold','Unlisted current or possible medication'],
+ DOAC_INDUCER:['hold','Direct anticoagulant and inducer'],
+ DOAC_INHIBITOR:['hold','Direct anticoagulant and inhibitor'],
+ NSAID:['review','Possible overlapping NSAID use'],
+ ANTIPLATELET:['review','Possible overlapping antiplatelet use'],
+ ULCER:['review','Prior ulcer'],
+ VITAMIN_K:['review','Dietary vitamin K change'],
+ WARFARIN_CYP:['review','Warfarin interaction review'],
+ DABIGATRAN_PGP:['review','Dabigatran transport interaction review'],
+ APIXABAN_CRITERIA:['review','Apixaban label factors'],
+ RENAL_REVIEW:['review','Renal trend or clearance review'],
+ INR_MISSING:['review','Missing INR for warfarin'],
+ CBC_MISSING:['review','Incomplete blood count'],
+ LFT_MISSING:['review','Incomplete liver panel'],
+ LOW_HGB:['review','Low haemoglobin flag'],
+ LOW_PLATELETS:['review','Low platelet flag'],
+ LIVER_FLAG:['review','Abnormal liver test flag'],
+ INR_FLAG:['review','INR outside range flag for warfarin'],
+ UNCERTAIN_USE:['review','Medication status uncertain']
+};
+export const codes=Object.keys(definitions);
+export const targets=['apixaban','dabigatran','warfarin'];

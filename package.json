@@ -1,0 +1,18 @@
+{
+  "name": "virtual-patient-anatomy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "open-anatomy-3d": "0.1.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test pk.test.mjs clinical/clinical.test.mjs case-rules.test.mjs patient.test.mjs safety.test.mjs review.test.mjs clinical/explain.test.mjs validation/benchmark.test.mjs validation/allocate.test.mjs",
+    "benchmark": "node validation/evaluate.mjs"
+  }
+}
