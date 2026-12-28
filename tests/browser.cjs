@@ -133,7 +133,8 @@ async function boundaryCheck(page){
   assert.equal(cases.length,100);
   assert.equal(challenge.length,144);
   const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined,
-    args:['--disable-background-networking','--enable-unsafe-swiftshader']});
+    // The experience suite checks the live 3D renderer. CI also exercises the static fallback.
+    args:['--disable-background-networking',process.env.CI?'--disable-webgl':'--enable-unsafe-swiftshader']});
   try{
     const page=await browser.newPage({viewport:{width:1440,height:900},offline:true});
     const errors=[];

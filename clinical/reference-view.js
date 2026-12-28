@@ -1,3 +1,4 @@
+import warfarin from './warfarin-landmark.json' with {type:'json'};
 import result from './reference-pk.json' with {type:'json'};
 import {esc} from '../case-view.js';
 const papers={'Delavenne 2013':'23210726','Bouhajib 2019':'31652461','Frost 2013':'22759198'};
@@ -5,5 +6,6 @@ export function referenceTable(){
  return '<h3>Published concentration profiles</h3><p>Exploratory comparison only. Each teaching curve was scaled using observed plasma concentrations through hour 4. Later samples through hour 48 tested the fit. Last value repeats the hour-4 reading. Decay applies the reference half-life from that reading. Errors are mean absolute errors in ng/mL. Lower is better.</p>'+
  '<div class="studyScroll"><table class="evidenceTable"><thead><tr><th>Study</th><th>Profiles</th><th>Samples</th><th>PK error</th><th>Last value</th><th>Decay</th><th>PK bias</th></tr></thead><tbody>'+
  result.results.map(d=>'<tr><td><a rel="noopener noreferrer" target="_blank" href="https://pubmed.ncbi.nlm.nih.gov/'+papers[d.source]+'/">'+esc(d.source)+'</a><br>'+esc(d.drug)+'</td><td>'+d.profiles+' '+esc(d.level)+'</td><td>'+d.samples+'</td><td>'+d.mae.toFixed(2)+'</td><td>'+d.lastValue.toFixed(2)+'</td><td>'+d.decay.toFixed(2)+'</td><td>'+d.bias.toFixed(2)+'</td></tr>').join('')+
- '</tbody></table></div><p>Positive bias means overprediction on average. The measured profiles expose limitations of the simple curve. Group means and individual traces cannot be pooled as patients. These checks do not evaluate the neural network, prescribing or clinical outcomes.</p>';
+ '</tbody></table></div><p>Positive bias means overprediction on average. The measured profiles expose limitations of the simple curve. Group means and individual traces cannot be pooled as patients. These checks do not evaluate the neural network, prescribing or clinical outcomes.</p>'+
+ '<h3>Warfarin · separate 24 h comparison</h3><p>In the <a href="https://nlmixr2.github.io/nlmixr2data/reference/warfarin.html" rel="noopener noreferrer" target="_blank">historical warfarin dataset</a>, each observed 24 h concentration scaled the curve for hours 36 and 48. Across '+warfarin.profiles+' profiles and '+warfarin.samples+' later measurements, mean absolute error was '+warfarin.mae.toFixed(3)+' mg/L and bias was '+warfarin.bias.toFixed(3)+' mg/L. Repeating the hour-24 value gave '+warfarin.lastValue.toFixed(3)+' mg/L error. This late-phase comparison cannot test absorption, INR or dose choice. Units and windows differ from the table above.</p>';
 }

@@ -26,6 +26,16 @@ All error columns are in ng/mL. The last observed points were at 23.5, 24 and 48
 
 The neural model predicts a simulated systemic fraction and is excluded. No absolute concentration can be inferred from that fraction alone. The observations do not isolate renal effects, adverse organ outcomes or treatment benefit. For a future independently specified comparison, see [external evaluation requirements](../EXTERNAL-VALIDATION.md).
 
+## Warfarin uses a separate 24-hour landmark
+
+The [nlmixr2data documentation](https://nlmixr2.github.io/nlmixr2data/reference/warfarin.html) describes a historical dataset with 32 IDs, time in hours and concentration in mg/L. The [pinned archive](https://github.com/nlmixr2/nlmixr2data/blob/f2cfb01ade88d4d30e66f56b19efce2a2c6e26bd/data/warfarin.rda) contains 515 rows despite the documentation reporting 519. We use the published file as-is. No missing rows were reconstructed. The exposure record shows one positive baseline administration per ID. Only concentration observations (cp, evid 0) were included. Activity measurements were excluded.
+
+There is no common four-hour measurement. After inspecting availability, we used the 24 h sample to scale the existing reference curve and evaluated hours 36 and 48. All 32 IDs had a single positive measurement at each of those three times. Each later prediction is the measured value at hour 24 times the reference fraction at the later time divided by the reference fraction at hour 24. No fitting used the later measurements.
+
+The [64 later comparisons](./warfarin-landmark.json) gave mean absolute error 0.6491 mg/L and mean signed error -0.3371 mg/L. Repeating the hour-24 value gave mean absolute error 1.9547 mg/L. This is a late-phase decay check. At these times the input term is negligible. The result cannot establish absorption, a patient-specific elimination rate, INR response, clinical benefit or prescribed dose. Keep these units and time windows separate from the two earlier comparisons.
+
+To reproduce, install `pyreadr==0.5.9` and `pandas` and run `python clinical/warfarin_profile.py --download`. The retrieved R archive stays in the ignored data folder. The script verifies its digest, structure and aggregate results.
+
 ## Reproduce
 
 From the repository root with Python 3.10 or later, install `openpyxl` and run `python clinical/reference_pk.py --download`. The script checks source file digests, parses the original data locally in the ignored clinical data folder and compares the new aggregates to [the release](./reference-pk.json). Omit `--download` to repeat from the cache. Only `--write` replaces the saved aggregates. The original studies and curation projects retain their respective rights. No source workbooks, profile rows or patient-level predictions are included.

@@ -1,0 +1,17 @@
+{
+  "source": "nlmixr2data warfarin",
+  "profiles": 32,
+  "samples": 64,
+  "units": "mg/L",
+  "landmarkHours": 24,
+  "horizons": [
+    36,
+    48
+  ],
+  "ka": 1.505501,
+  "referenceHalfLifeHours": 40,
+  "mae": 0.6491,
+  "bias": -0.3371,
+  "lastValue": 1.9547,
+  "over": 19
+}

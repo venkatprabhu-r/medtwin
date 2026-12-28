@@ -13,7 +13,7 @@ MedTwin is an offline educational prototype for exploring medication histories, 
 | **New patient → Load example → Apply to twin → Safety & report → Visits** | Save a dated record. Edit the patient, return to Visits and save a second date. Compare medicines, laboratory trends and alert changes. Visits are kept in this tab only. |
 | **Repeated inputs** | Follow up to eight fictional events from -72 to +48 hours. Inspect carryover, a missed event and the effect of changing the earlier kidney preset. The inputs are unitless. |
 | **Explain AI** | Compare the neural forecast with fitted PK and view [synthetic uncertainty and stress tests](./EXPOSURE.md). In a new 18,000-profile test across the nine app configurations, fitted PK had slightly lower mean absolute error (0.5565 vs 0.5637 percentage points). Higher noise and unrelated histories impaired interval coverage. |
-| **Software checks** | Inspect 244 fictional test cases and a separate [comparison with published plasma measurements](./clinical/REFERENCE-PK.md). The early-scaled curves overpredicted on average. No patient-level neural validation or treatment ranking is claimed. |
+| **Software checks** | Inspect results from 244 fictional test cases and a separate [comparison with published plasma measurements](./clinical/REFERENCE-PK.md). The early-scaled apixaban and dabigatran curves overpredicted on average. Warfarin used a separate 24-hour baseline in 32 historical profiles and underpredicted on average. No patient-level neural validation or treatment ranking is claimed. |
 | **Study views** | Try [text review](https://venkatprabhu-r.github.io/medtwin/?arm=text) or [the same review with 3D anatomy](https://venkatprabhu-r.github.io/medtwin/?arm=3d). Use a fictional case, enter the supplied details, select Apply & compare and choose the assigned drug. |
 
 [3D study view](./Pilot-3d.png) · [Visits](./Follow-up.png) · [Repeated inputs](./Repeated-inputs.png) · [Prediction intervals](./Intervals.png) · [External evaluation protocol](./EXTERNAL-VALIDATION.md)
@@ -90,6 +90,8 @@ The three columns of each sequence correspond to creatinine clearance (CrCl) pre
 - AUC means the area under a concentration–time curve. The study ratios refer to population comparisons within each medicine. They are displayed separately from the normalised amount trajectory. That trajectory does not reproduce the published AUC and peak concentration changes together. Ratios from different drugs cannot establish a safety or efficacy ranking.
 
 ### Synthetic machine learning experiment
+
+The original single-input experiment below uses a continuous parameter distribution. The [expanded tests](./EXPOSURE.md) address the nine combinations used by the interface. Differences in case mix can change which method has the lowest error.
 
 The residual neural network uses six inputs, hidden layers of 24 and 16 tanh units, and two outputs. It learns a correction to the reference curve using prior simulated systemic fractions at 4, 12 and 24 hours. The synthetic generator assumes that a latent elimination tendency persists between independent episodes of the same drug. It adds measurement noise to the prior episode. The UI uses fixed example profiles for repeatability. Coexisting medicines and diet enter the evidence rules. They are excluded from the network because the generator lacks clinical interaction labels.
 

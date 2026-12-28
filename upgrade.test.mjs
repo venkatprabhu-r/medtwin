@@ -5,6 +5,7 @@ import {screen} from './safety.js';
 import {simulate,profiles} from './pk.js';
 import {reportFile} from './pharmacy-report.js';
 import {referenceTable} from './clinical/reference-view.js';
+import warfarin from './clinical/warfarin-landmark.json' with {type:'json'};
 import data from './clinical/reference-pk.json' with {type:'json'};
 
 test('Each listed inducer triggers the intended review only for current or uncertain exposure',()=>{
@@ -30,6 +31,11 @@ test('Measured profile comparison tracks released reference parameters and count
  }
  assert.equal(data.results.reduce((n,x)=>n+x.samples,0),70);
  assert.equal(data.units,'ng/mL');
+ assert.equal(warfarin.units,'mg/L');
+ assert.equal(warfarin.ka,profiles.warfarin.ka);
+ assert.equal(warfarin.referenceHalfLifeHours,profiles.warfarin.ref);
+ assert.equal(warfarin.samples,warfarin.profiles*2);
+ assert(referenceTable().includes(warfarin.mae.toFixed(3)));
  const t=referenceTable();
  for(const x of data.results)assert(t.includes(x.mae.toFixed(2)));
 });

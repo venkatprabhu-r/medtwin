@@ -10,7 +10,7 @@
 
 **Methods.** Version 2 combines fictional follow-up visits, medication review, an anatomical atlas and optional pharmacokinetic (PK) experiments. We compared 31 actionable codes with a predefined specification in 100 original cases and 144 multi-medicine variants. We replayed entry through the browser, tested synthetic forecast intervals and compared scaled reference curves with published plasma measurements.
 
-**Results.** All 244 alert sets matched the specification, including 769 expected alerts. On a new simulated test across nine parameter settings, fitted PK slightly outperformed the neural network. The neural prediction bands covered 89.76% of profiles under stable assumptions and 43.12% with higher measurement noise. Scaled reference curves overpredicted later plasma concentrations on average in the published comparisons.
+**Results.** All 244 alert sets matched the specification, including 769 expected alerts. On a new simulated test across nine parameter settings, fitted PK slightly outperformed the neural network. The neural prediction bands covered 89.76% of profiles under stable assumptions and 43.12% with higher measurement noise. The scaled curves overpredicted apixaban and dabigatran concentrations on average. Warfarin had negative mean bias in a separate time window.
 
 **Interpretation.** Agreement demonstrates reproducibility on constructed cases. Clinical suitability, effects on review behaviour and prevention of medication errors remain unmeasured. The proposed next study uses independent pharmacist adjudication and a counterbalanced comparison with conventional review.
 
@@ -73,6 +73,8 @@ A separate calibration set and test set each contained 18,000 simulated profiles
 
 We fitted one scale per reference curve using observed plasma values through four hours and assessed later observations through 48 hours. For nine individual dabigatran traces, the mean absolute error was 35.15 ng/mL. A simpler exponential decay from the last early value yielded 34.98 [13]. Error was 12.69 for one further dabigatran mean curve and 26.33 for four apixaban mean curves [14,15]. Average signed error was positive in all three comparisons. Group means cannot establish person-level validity. These exploratory checks excluded the neural network.
 
+A separate warfarin check used 32 historical profiles. Using the observed concentration at hour 24 to scale the reference, the mean absolute error at 36 and 48 hours was 0.649 mg/L. Mean bias was -0.337 mg/L. The different time window and units preclude a pooled error. These data do not measure INR response [16].
+
 ### Other endpoints
 
 In the historical International Stroke Trial, a separate baseline-by-allocation analysis trained on 11,563 people and evaluated 7,722 from other hospitals [7]. The larger-minus-smaller predicted-benefit groups differed in observed benefit by 15.1 events per 1,000 for aspirin (95% interval -25.7 to 55.8) and 28.8 for heparin (-16.2 to 67.4). Neither contrast established differential benefit. These are different treatments and a different indication from the AF simulation.
@@ -116,5 +118,6 @@ The release contains evaluation scripts, case definitions, aggregate results, mo
 13. [Delavenne et al. Dabigatran absorption and clarithromycin interaction](https://pubmed.ncbi.nlm.nih.gov/23210726/)
 14. [Bouhajib et al. Plasma profiles following dabigatran etexilate](https://pubmed.ncbi.nlm.nih.gov/31652461/)
 15. [Frost et al. Single-dose apixaban and food effect](https://pubmed.ncbi.nlm.nih.gov/22759198/)
+16. [nlmixr2data. Warfarin PK and PD dataset](https://nlmixr2.github.io/nlmixr2data/reference/warfarin.html)
 
 Contains information from the International Stroke Trial database (version 2), Sandercock, Niewada and Czlonkowska, University of Edinburgh (2011), available under the [ODC Attribution License](https://opendatacommons.org/licenses/by/1-0/). VitalDB data from Lee et al. were filtered and modelled under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Additional acknowledgements and analytic details appear in the clinical study report.
