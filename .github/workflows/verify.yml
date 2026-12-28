@@ -1,0 +1,44 @@
+name: Verify MedTwin
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install locked browser and model dependencies
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium
+          python -m pip install "numpy>=1.26,<3"
+      - name: Verify aggregate results and software tests
+        run: |
+          npm test
+          npm run benchmark
+          git diff --exit-code -- validation/results.json validation/challenge-results.json
+          python tests/reference_test.py
+          python train_exposure.py --check
+          python train_uncertainty.py --check
+          python external_concentration.py --self-test
+      - name: Verify the standalone release and replay fictional cases
+        run: |
+          npm run build
+          git diff --quiet -- Patient-Twin-3D.html || { echo "Rebuild the bundled app before publishing"; exit 1; }
+          npm run test:browser
