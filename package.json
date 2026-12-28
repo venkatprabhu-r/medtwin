@@ -1,6 +1,6 @@
 {
   "name": "virtual-patient-anatomy",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -8,11 +8,13 @@
     "three": "0.180.0"
   },
   "devDependencies": {
-    "esbuild": "0.25.11"
+    "esbuild": "0.25.11",
+    "playwright": "1.62.1"
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test pk.test.mjs clinical/clinical.test.mjs case-rules.test.mjs patient.test.mjs safety.test.mjs review.test.mjs clinical/explain.test.mjs validation/benchmark.test.mjs validation/allocate.test.mjs",
-    "benchmark": "node validation/evaluate.mjs"
+    "test": "node --test pk.test.mjs clinical/clinical.test.mjs case-rules.test.mjs patient.test.mjs safety.test.mjs review.test.mjs clinical/explain.test.mjs validation/benchmark.test.mjs validation/allocate.test.mjs validation/challenge.test.mjs validation/pilot.test.mjs workflow.test.mjs exposure-research.test.mjs visits.test.mjs upgrade.test.mjs",
+    "benchmark": "node validation/evaluate.mjs && node validation/challenge-evaluate.mjs",
+    "test:browser": "node tests/experience.cjs && node tests/browser.cjs"
   }
 }

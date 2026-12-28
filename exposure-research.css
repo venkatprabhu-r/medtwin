@@ -1,0 +1,56 @@
+#rxBand,#rxTimeline{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#rxBand{border-top:1px solid #325061;margin-top:15px}
+#rxTimeline details,#rxBand details{margin:13px 0;padding:11px 13px;background:#0e2435;border:1px solid #2c4f65;border-radius:9px}
+.rxScroll{overflow-x:auto;overscroll-behavior-inline:contain}
+#rxBand table,#rxLedger table{width:100%;border-collapse:collapse;font-size:13px;color:#dbe6f2;margin:6px 0}
+#rxBand th,#rxBand td,#rxLedger th,#rxLedger td{padding:8px 9px;text-align:right;border-bottom:1px solid #315060;white-space:nowrap}
+#rxBand th:first-child,#rxLedger th:first-child{text-align:left;padding-left:2px}
+#rxBand th,#rxLedger th{font-weight:550;color:#b7d1e2}
+#rxBand thead th,#rxLedger thead th{font-size:12px;color:#82dace}
+#rxTimeline input:focus-visible,#rxTimeline select:focus-visible,.rxScroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#rxTimeline button:disabled,#rxTimeline input:disabled{opacity:.5;cursor:default}
+#rxTimeline .rxStage{border:1px solid #28495f;background:#0a1b2b;padding:14px 16px 7px;border-radius:11px;margin:13px 0 17px}
+#rxTimeline .rxStage p{font-size:12.5px}
+#rxTimeline .labLead{margin:8px 0}
+#rxTimeline .labLead h3{margin:0;font-size:18px}
+#rxTimeline .labLead>div{padding:9px 13px}
+.rxControls,.rxControls label,.rxEvent,.rxEvent label,.rxSlider,.rxLegend,.rxLegend span{display:flex;align-items:center;gap:8px}
+.rxControls,.rxLegend{flex-wrap:wrap;justify-content:space-between}
+.rxControls,.rxEvent{font-size:13px;color:#bad2e1}
+.rxControls b{color:var(--ink);font-weight:600}
+.rxControls span b{margin-left:7px}
+.rxControls small{margin:0;letter-spacing:.4px}
+#rxTimeline select,.rxEvent input[type=number]{background:#102638;border:1px solid #346079;border-radius:7px;color:#dce9f4;font:inherit;padding:7px}
+.rxLegend{font-size:12px;justify-content:flex-start;column-gap:20px;color:#d3e3f2;margin:15px 0 8px}
+.rxLegend span:before{width:22px;display:block;content:"";border-top:2px solid var(--accent)}
+.rxLegend span+span:before{border-top:2px dashed var(--gold)}
+.rxPlot{margin:0 14px 28px 34px;position:relative;font:11px/1.3 "Segoe UI",Arial,sans-serif;color:#a5c6db}
+.rxPlot svg{width:100%;height:clamp(120px,19vh,183px);overflow:visible}
+.rxPlot svg path,.rxPlot svg line{vector-effect:non-scaling-stroke}
+.rxTicks{position:absolute;inset:-2px calc(100% + 6px) -2px auto;display:flex;flex-direction:column;justify-content:space-between;text-align:right}
+.rxMarks{position:absolute;display:flex;width:100%;justify-content:space-between;top:calc(100% + 3px);color:#abcada}
+.rxMarks span{white-space:nowrap;width:35px;flex:0 0 auto;text-align:center;margin:0 -17.5px}
+.rxSlider{color:#eaf6ff;font-size:13px}
+.rxSlider b{min-width:56px}
+#rxScrub{flex:1;min-width:0;margin:0;height:19px;accent-color:#6ae1cc;cursor:pointer}
+#rxEvents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:11px 0}
+.rxEvent{border:1px solid #2f4b64;border-radius:8px;background:#12263a;padding:7px 10px;justify-content:space-between}
+.rxEvent input[type=number]{width:75px}
+.rxEvent input[type=checkbox]{width:16px;height:16px;accent-color:#6ae1cc;margin:0}
+#rxTimeline .rxEvent button{font-size:12px}
+#rxError{color:#ffc7a2;background:#352823;padding:12px;border-radius:6px;margin:12px 0}
+@media(max-width:740px){#rxEvents{grid-template-columns:1fr}}
+@media(max-width:490px){
+ #rxTimeline .rxStage{padding:10px 9px 6px}
+ #rxTimeline .labLead h3{font-size:16px}
+ #rxTimeline .labLead>div{padding:8px 5px}
+ #rxTimeline .labLead small{letter-spacing:.1px;font-size:9px}
+ #rxTimeline .rxEvent{padding:8px;gap:5px;font-size:12.5px}
+ #rxTimeline .rxEvent label{gap:5px}
+ #rxTimeline .rxEvent input[type=number]{width:68px;padding:5px 3px;font-size:16px}
+ #rxTimeline .rxControls label{flex-wrap:wrap}
+ .rxPlot{font-size:10px;margin-left:27px}
+ #rxBand table,#rxLedger table,#rxBand thead th{font-size:11.5px}
+ #rxBand th,#rxBand td,#rxLedger th,#rxLedger td{padding:8px 5px}
+ #rxTimeline details,#rxBand details{padding:10px 8px}
+}

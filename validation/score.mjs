@@ -17,7 +17,8 @@ try{
    console.log(JSON.stringify({
      task:'Agreement with the provided adjudicated responses for listed codes only. Identity and independence cannot be verified by software.',
      outsideScope:[...responses.keys()].filter(k=>responses.get(k).outside),
-     ...measure(truth,predicted)
+     priorityBasis:'Urgent counts use the supplied adjudicated severity. Level mismatches audit internal software consistency only. Action quality requires independent review.',
+     ...measure(truth,predicted,cases,undefined,responses)
    },null,2));
  }else throw Error('Usage: node validation/score.mjs compare A.csv B.csv OR node validation/score.mjs adjudicated consensus.csv');
 }catch(e){console.error(e.message);process.exitCode=1}

@@ -13,7 +13,7 @@ export const definitions={
  ALLERGY_UNKNOWN:['hold','Unresolved allergy'],
  ANTICOAGULANT_OVERLAP:['hold','Possible anticoagulant overlap'],
  UNKNOWN_DRUG:['hold','Unlisted current or possible medication'],
- DOAC_INDUCER:['hold','Direct anticoagulant and inducer'],
+ DOAC_INDUCER:['hold','Direct anticoagulant with rifampin, carbamazepine, phenytoin or St John’s wort'],
  DOAC_INHIBITOR:['hold','Direct anticoagulant and inhibitor'],
  NSAID:['review','Possible overlapping NSAID use'],
  ANTIPLATELET:['review','Possible overlapping antiplatelet use'],

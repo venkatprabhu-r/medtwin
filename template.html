@@ -8,6 +8,7 @@
 <style>%%STYLE%%</style>
 </head>
 <body>
+<script>const pilotQuery=new URLSearchParams(location.search).get('arm');if(['3d','text'].includes(pilotQuery))document.body.dataset.pilot=pilotQuery;</script>
 <header>
  <div class="brand"><span class="logo"><svg width="33" height="33" viewBox="0 0 36 36" fill="none"><path d="M12 4h12v8h8v12h-8v8H12v-8H4V12h8z" fill="currentColor" opacity=".2"/><path d="M4 18h7l4-9 5.3 18 3.7-9h8" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span>Med<span>Twin</span></div>
  <span class="divider"></span><span class="subtitle">Virtual patient lab <em>AI + PK</em></span>
@@ -142,7 +143,7 @@
 <dialog id="alertLab" aria-labelledby="labTitle">
  <div class="dialogtop row"><div><small id="labCase"></small><h2 id="labTitle">Medication safety review</h2></div><span class="spacer"></span><button class="icon" id="closeLab" aria-label="Close safety review"><i data-icon="close"></i></button></div>
  <nav aria-label="Safety review sections" class="caseTabs">
-  <button data-lab="findings">Case alerts</button><button data-lab="net">Explain AI</button><button data-lab="checks">Software checks</button>
+  <button data-lab="findings">Case alerts</button><button data-lab="net">Explain AI</button><button data-lab="visits">Visits</button><button data-lab="timeline">Repeated inputs</button><button data-lab="checks">Software checks</button>
  </nav>
  <label class="field labSelect"><small>Review a medicine</small><select id="labMedicine"></select></label>
  <div id="labBody"></div>
@@ -162,9 +163,10 @@
   <p>Select <b>New patient</b> to start from blank or load an example. <b>Edit demo</b> copies the current demo settings into a new case. Choose only fictional values. Entries are used in this tab and discarded on reset or reload. Avoid names, contact information and identifiers. The CSV is a separate local download of the simulated curve, medicine and a few scenario flags.</p>
   <p>The editable case uses the same generic male anatomical atlas for all profiles. The kidney reference comes from a supplied CrCl or the Cockcroft–Gault estimate using age, weight, sex and stable serum creatinine. These broad teaching bands do not predict individual exposure. Free text, doses, responses, INR, blood counts and liver tests can be compared with user-supplied limits for review only. Select structured medicines and allergies to enable the limited checks.</p>
   <p>Only current or uncertain medicines are screened for selected overlaps. No dose timing, residual drug or switch is modelled. An unsupported case may still show general information. See <a href="https://www.sps.nhs.uk/monitorings/doacs-direct-oral-anticoagulants-monitoring/" target="_blank" rel="noopener noreferrer">renal monitoring guidance</a> and the medicine labels below.</p>
+  <h3>Pharmacist comparison pilot</h3><p>Study coordinators can open <a href="?arm=text" target="_blank" rel="noopener">text review</a> or <a href="?arm=3d" target="_blank" rel="noopener">review with 3D</a>. Both show the same alerts for the assigned medicine. No responses or timings are saved here.</p>
   <h3>Safety, explanations and reports</h3>
   <p>Open <b>Safety &amp; report</b> to review selected rule-based alerts, inspect the related organ and download a private, printable summary of all three options. Keep downloads out of shared folders. The original demo is mapped to the same fictional profile as Edit demo. The downloadable comparison uses reference PK for consistency. A colour indicates a review prompt only.</p>
-  <p>Under <b>Explain AI</b>, the optional experiment compares a synthetic earlier episode with a typical one. The resulting forecast does not replace the main reference curve. The separate study views explain fitted models only for supported examples. The 100 software cases check implementation against expected rules. Independent pharmacist validation is pending.</p>
+  <p>Under <b>Explain AI</b>, the optional experiment compares a synthetic earlier episode with a typical one. The resulting forecast does not replace the main reference curve. The separate study views explain fitted models only for supported examples. For an editable case, use Visits to save dated snapshots before each follow-up. Edit patient keeps those snapshots. Clear case, New patient and reloading start a fresh history. Repeated inputs adds fictional units at separate times to illustrate accumulation. These experiments do not model a prescribed regimen. The 100 original cases and 144 additional multi-medicine cases test software behaviour. Independent pharmacist validation is pending.</p>
   <h3>How to run the simulation</h3>
   <p>Choose a medicine and select <b>Give to twin</b>. Drag the body, pinch or scroll to zoom, and Shift-drag to pan. Pick a structure or label to pause and inspect it. Use <b>Back to journey</b> to return. Keyboard arrows rotate the focused canvas. + / − zoom and Escape closes the larger view. Devices without WebGL 2 use fixed images.</p>
   <p>In the original demo each medicine is an independent trial. Every prior profile describes an earlier simulated exposure to that same drug under normal kidney function. The team is assumed to have confirmed eligibility for anticoagulation in the stable case. Active gastrointestinal bleeding, an unsupported condition or missing kidney function suspends the trial. The editable case never imports observations from the demo neural network.</p>

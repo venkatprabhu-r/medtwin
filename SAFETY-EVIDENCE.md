@@ -27,10 +27,10 @@ The screen preserves co-occurring findings in priority order, groups related dru
 | Codes | Structured trigger and rationale | Primary source |
 | --- | --- | --- |
 | `NSAID`, `ANTIPLATELET` | Ibuprofen or naproxen, and separately aspirin or clopidogrel, prompt review for additive bleeding risk. Duration and indication may change the interpretation. | [Eliquis §7.3](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a454cd24-0c6d-46e8-b1e4-197388606175), [Pradaxa §5.2](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=80637981-d5a7-48cb-b7b2-f50807a8ab20), [warfarin §7.3](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51e98fb6-ba76-497e-95d8-fe895ef0b7ed) |
-| `DOAC_INDUCER`, `DOAC_INHIBITOR` | Rifampin can decrease exposure to apixaban and dabigatran. Systemic ketoconazole can increase exposure. The relevant pathways are P-gp for both medicines and CYP3A4 for apixaban. The unadjusted curve is withheld. | [Eliquis §§7.1–7.2](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a454cd24-0c6d-46e8-b1e4-197388606175) and [Pradaxa §§5.5, 7.1](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=80637981-d5a7-48cb-b7b2-f50807a8ab20) |
+| `DOAC_INDUCER`, `DOAC_INHIBITOR` | Rifampin, carbamazepine, phenytoin and St John’s wort are covered as potential inducers that can decrease exposure to apixaban and dabigatran. Systemic ketoconazole can increase exposure. The relevant pathways are P-gp for both medicines and CYP3A4 for apixaban. The unadjusted curve is withheld. | [Eliquis §§7.1–7.2](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a454cd24-0c6d-46e8-b1e4-197388606175) and [Pradaxa §§5.5, 7.1](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=80637981-d5a7-48cb-b7b2-f50807a8ab20) |
 | `DABIGATRAN_PGP` | Amiodarone prompts review of P-gp and kidney function. This is a context check. The AF label distinguishes amiodarone from other P-gp inhibitors. | [Pradaxa §7.1](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=80637981-d5a7-48cb-b7b2-f50807a8ab20) |
 | `APIXABAN_CRITERIA` | Any one of age ≥80 years, weight ≤60 kg or serum creatinine ≥1.5 mg/dL prompts review of the complete set. The AF label evaluates the combination. A single criterion does not establish a dose change. | [Eliquis §2.1](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a454cd24-0c6d-46e8-b1e4-197388606175) |
-| `WARFARIN_CYP` | Amiodarone, rifampin, systemic ketoconazole or omeprazole appears in the label's CYP interaction table. No direction or magnitude is estimated from a name alone. | [Warfarin §7.2, Table 2](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51e98fb6-ba76-497e-95d8-fe895ef0b7ed) |
+| `WARFARIN_CYP` | Amiodarone, rifampin, carbamazepine, phenytoin, systemic ketoconazole and omeprazole are included from the CYP table. St John’s wort is included from the label’s botanical products section. No direction or magnitude is estimated from a name alone. | [Warfarin §7.2, Table 2](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51e98fb6-ba76-497e-95d8-fe895ef0b7ed) |
 | `VITAMIN_K` | An increase in dietary vitamin K may lower warfarin's INR response. Review intake consistency and INR history. The screen does not quantify diet or predict an INR. | [Warfarin §§5.9, 7.5](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51e98fb6-ba76-497e-95d8-fe895ef0b7ed) |
 
 ## Kidney and laboratory checks
@@ -44,5 +44,12 @@ The screen preserves co-occurring findings in priority order, groups related dru
 **A severely abnormal number can produce no review alert when no relevant limits or flags are supplied.** This research interface does not perform emergency triage or comprehensive abnormality detection. The anatomical region is an educational cue. For instance the stomach illustrates a gastrointestinal review point and cannot localise bleeding.
 
 ## Software checks
+
+The version 2 inducer list uses the [US apixaban label, section 7.2](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a454cd24-0c6d-46e8-b1e4-197388606175) and [UK dabigatran product information, section 4.5](https://www.medicines.org.uk/emc/product/4703/smpc). These sources differ by jurisdiction. The US dabigatran label names rifampin as its example. An unlisted medicine remains a reason for manual review.
+
+| Status of one of these four inducers | Apixaban or dabigatran | Warfarin |
+| --- | --- | --- |
+| Current or timing uncertain | DOAC_INDUCER, demonstration paused | WARFARIN_CYP, review |
+| Completed only | History note, no automatic washout inference | History note, no automatic washout inference |
 
 Run `node --test safety.test.mjs` from the project root. These tests exercise priority order, source fields, co-occurrence, grouping, medication timing, lab limits and consistency with the existing simulation pauses. Agreement with designed examples demonstrates implementation behaviour only. Prospective clinical validation and independent pharmacist assessment remain separate requirements.

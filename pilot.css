@@ -1,0 +1,24 @@
+#alertLab .caseTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+#alertLab .caseTabs button{white-space:normal;min-width:0;line-height:1.3;padding:9px 4px;font-size:13px}
+@media(max-width:565px){#alertLab .caseTabs{grid-template-columns:repeat(3,1fr)}#alertLab .caseTabs button{font-size:12px;padding:6px 3px}}
+body[data-pilot]{display:block;overflow:auto;height:auto;min-height:100dvh;background:#081624}
+body[data-pilot]>:is(header,main,footer,.notice),body[data-pilot] #caseExample,body[data-pilot] #caseApply{display:none!important}
+#pilot{width:min(1240px,100%);margin:0 auto;padding:24px;color:var(--ink);line-height:1.55;font-size:14px}
+#pilot h1{font-size:clamp(22px,3vw,34px);margin:8px 0}
+#pilot .mode{color:#85dece;text-transform:uppercase;font-weight:650;font-size:11px;letter-spacing:1.2px}
+#pilot p{margin:6px 0 12px;color:#b6cadd}
+#pilot .pilotTools{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;border-block:1px solid #344c63;margin:19px 0;padding:16px 0}
+#pilot .pilotTools #pilotNew,.visitActions .primary{width:auto;flex:none;padding:10px 20px}
+#pilot .field{margin:0;width:min(290px,100%)}
+#pilot .field select{margin:0}
+#pilot .pilotSplit{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:20px;align-items:start}
+#pilot #pilotAtlas{position:sticky;top:15px;background:#0e2131;border:1px solid #334c5e;border-radius:14px;overflow:hidden}
+#pilot #stage{position:relative;inset:0;height:min(68dvh,630px);min-height:250px;width:100%}
+#pilot #pilotAtlas p{padding:10px 16px;margin:0;font-size:12px}
+#pilot #pilotFindings article h3{font-size:16px;margin:5px 0;color:#e9f6ff}
+#pilot #pilotFindings article a{color:var(--accent)}
+#pilot .hit .link,#pilot .region{color:#91dcd3;font-size:13px;font-weight:550}
+#pilot #pilotFindings .hit .link{padding:0}
+#pilot #pilotFindings .hit:has([aria-pressed=true]){box-shadow:0 0 0 1px var(--accent)}
+#pilot .hint{display:block;padding:12px 0}
+@media(max-width:850px){#pilot{padding:14px}#pilot .pilotSplit{display:flex;flex-direction:column}#pilot #pilotAtlas{position:relative;top:0;width:100%;order:-1}#pilot #stage{height:330px}#pilot .pilotTools{margin:10px 0}#pilot .field{width:100%}}

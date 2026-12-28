@@ -1,3 +1,7 @@
+import {mountVisits} from './visits.js';
+import {referenceTable} from './clinical/reference-view.js';
+import {mountExposureResearch,intervalMarkup} from './exposure-research.js';
+import challenge from './validation/challenge-results.json' with {type:'json'};
 import {esc} from './case-view.js';
 import {screen} from './safety.js';
 import {medicines,targets,renalSummary} from './patient.js';
@@ -25,7 +29,7 @@ export function studyInsight(key,opts){
   (x.terms.length?'<p>Each bar shows a change in log odds relative to the reference profile. Left lowers and right raises the estimate. The values add on the log-odds scale.</p>'+bars(x.terms):'<p>This is the reference profile. Choose another fictional example to compare predictors.</p>')+
   '<p>'+esc(x.note)+' These differences describe the model and cannot establish causality.</p></details>';
 }
-function renderHits(p,id){
+export function renderHits(p,id){
  const rows=screen(p,id);
  const count=rows.filter(v=>v.level!=='info').length;
  return '<div class="labLead"><div><small>Selected medicine</small><h3>'+medicines[id]+'</h3></div><div><small>Review items</small><h3>'+count+'</h3></div><div><small>Context notes</small><h3>'+(rows.length-count)+'</h3></div></div>'+
@@ -43,15 +47,15 @@ function modelView(c,id,kind,t){
  if(!x)return lead+control+'<p>The neural network abstains until you choose a profile. Only illustrative data can be used. Choices here do not change the main 3D journey.</p>';
  return lead+control+'<div class="labLead"><div><small>Typical reference</small><h3>'+pc(x.baseline)+'</h3></div><div><small>Forecast at '+t+' h</small><h3>'+pc(x.prediction)+'</h3></div><div><small>Change</small><h3>'+((x.prediction-x.baseline)*100).toFixed(2)+' pp</h3></div></div>'+
  '<h3>What moved the forecast?</h3><p>Earlier synthetic measurements at 4, 12 and 24 hours were '+x.prior.map(pc).join(', ')+'. The comparison starts from typical prior measurements and the 100 mL/min reference for this medicine.</p>'+bars(x.terms,100)+
- '<p>Bar values are percentage points (pp) of the available input remaining in the body. We calculate exact Shapley contributions from all 16 combinations of the four inputs. Mixed histories may be physiologically implausible. This explains a simulation, without estimating clinical benefit, injury, concentration or dose.</p><p>The experiment does not alter the main 3D curve or the pharmacist report.</p>';
+ '<p>Bar values are percentage points (pp) of the available input remaining in the body. We calculate exact Shapley contributions from all 16 combinations of the four inputs. Mixed histories may be physiologically implausible. This explains a simulation, without estimating clinical benefit, injury, concentration or dose.</p><p>The experiment does not alter the main 3D curve or the pharmacist report.</p>'+intervalMarkup(c,id,kind,t);
 }
 function benchmarkView(){
  const m=check.totals;
  return '<h3>Software verification</h3><p>'+check.caseCount+' invented cases, one medication per case, checked against '+check.ruleCount+' predefined alert codes. The expectations were written from the rule specification. No independent clinical assessment has been completed.</p>'+
  '<div class="labLead"><div><small>Exact case matches</small><h3>'+check.exactCaseMatches+' / '+check.caseCount+'</h3></div><div><small>Label checks</small><h3>'+fmt(check.decisions)+'</h3></div><div><small>Urgent missed</small><h3>'+m.missedCritical+' / '+m.criticalExpected+'</h3></div></div>'+
  '<p>'+fmt(m.tp)+' expected alerts detected, '+fmt(m.tn)+' expected absences, '+m.fp+' unexpected alerts and '+m.fn+' missed alerts. The label checks within each case are related. These results measure agreement with software requirements only.</p>'+
- '<p>Clinical performance remains unknown. The project includes a blinded review packet and a protocol for a comparison with conventional review.</p>'+
- '<details><summary>See each rule</summary><div class="studyScroll"><table class="evidenceTable"><thead><tr><th>Code</th><th>Detected</th><th>Extra</th><th>Missed</th></tr></thead><tbody>'+
+ '<h3>Multiple medicines</h3><p>'+challenge.exactCaseMatches+' / '+challenge.caseCount+' additional alert sets matched. '+fmt(challenge.decisions)+' decisions across '+challenge.families+' related scenario families. These cases contain at least two current medicines. Variants share assumptions and are not independent observations.</p><p>The planned pharmacist study compares conventional review, text alerts and identical alerts with 3D anatomy. No pharmacist results are available.</p>'+
+ referenceTable()+'<details><summary>See each rule</summary><div class="studyScroll"><table class="evidenceTable"><thead><tr><th>Code</th><th>Detected</th><th>Extra</th><th>Missed</th></tr></thead><tbody>'+
  check.byRule.map(r=>'<tr><td>'+esc(r.code)+'</td><td>'+r.tp+'</td><td>'+r.fp+'</td><td>'+r.fn+'</td></tr>').join('')+'</tbody></table></div></details>';
 }
 function downloadCase(c){
@@ -65,7 +69,9 @@ export function reviewLab(onInspect){
    $('labCase').textContent='Fictional case · '+c.patient.age+' years · '+renalSummary(c.assessment);
    $('labMedicine').value=id;$('labMedicine').parentElement.hidden=tab==='checks';
    for(const b of dlg.querySelectorAll('[data-lab]'))b.setAttribute('aria-pressed',String(b.dataset.lab===tab));
-   $('labBody').innerHTML=tab==='checks'?benchmarkView():tab==='net'?modelView(c,id,kind,t):renderHits(c.patient,id);
+   $('labBody').innerHTML=tab==='checks'?benchmarkView():tab==='net'?modelView(c,id,kind,t):['timeline','visits'].includes(tab)?'':renderHits(c.patient,id);
+   if(tab==='visits')mountVisits($('labBody'),c,id);
+   if(tab==='timeline')mountExposureResearch($('labBody'),c,id);
    for(const b of dlg.querySelectorAll('[data-anatomy]'))b.onclick=()=>{
      const x=screen(c.patient,id)[Number(b.dataset.i)];
      dlg.close();onInspect(id,x);

@@ -1,0 +1,54 @@
+{
+  "purpose": "Exploratory early-scaled shape check on published profiles. Not a clinical validation.",
+  "units": "ng/mL",
+  "cutoffHours": 4,
+  "lastHours": 48,
+  "references": {
+    "apixaban": [
+      0.813468,
+      12
+    ],
+    "dabigatran": [
+      4.485669,
+      13
+    ]
+  },
+  "results": [
+    {
+      "source": "Delavenne 2013",
+      "drug": "dabigatran",
+      "level": "individual traces",
+      "profiles": 9,
+      "samples": 36,
+      "over": 36,
+      "mae": 35.1473,
+      "bias": 35.1473,
+      "lastValue": 69.8785,
+      "decay": 34.9773
+    },
+    {
+      "source": "Bouhajib 2019",
+      "drug": "dabigatran",
+      "level": "group mean",
+      "profiles": 1,
+      "samples": 6,
+      "over": 4,
+      "mae": 12.6899,
+      "bias": 9.0649,
+      "lastValue": 53.659,
+      "decay": 25.0962
+    },
+    {
+      "source": "Frost 2013",
+      "drug": "apixaban",
+      "level": "group means",
+      "profiles": 4,
+      "samples": 28,
+      "over": 28,
+      "mae": 26.326,
+      "bias": 26.326,
+      "lastValue": 80.3889,
+      "decay": 26.6722
+    }
+  ]
+}

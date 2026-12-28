@@ -1,4 +1,4 @@
-import {limitSpec,rangeFlags,blank,example,CONDITIONS,MEDICINES,labels,LAB_BOUNDS,evaluateCase,renalSummary,anchorSummary,targets,statusNames} from './patient.js';
+import {limitSpec,suppliedFlagsFor,labFlagsFor,flagIssues,flagSource,renalCaveat,blank,example,CONDITIONS,MEDICINES,labels,LAB_BOUNDS,evaluateCase,renalSummary,anchorSummary,targets,statusNames} from './patient.js';
 import {esc} from './case-view.js';
 const $=id=>document.getElementById(id);
 const pick=(id,options,chosen)=>'<select id="'+id+'">'+options.map(([key,name])=>'<option value="'+key+'"'+(key===chosen?' selected':'')+'>'+esc(name)+'</option>').join('')+'</select>';
@@ -38,13 +38,25 @@ function medication(p){
 }
 const limitKeys=[...Object.keys(limitSpec),'inrLow'];
 const limitLabel=k=>k==='inrLow'?'INR · Lower limit':labels[k][0]+' · '+limitSpec[k][0].toLowerCase();
+const suppliedKeys=Object.keys(limitSpec);
+function flagSelect(k,selected){
+ const flag=limitSpec[k][1];
+ const label={high:'High',low:'Low',outside:'Outside range'}[flag];
+ return select('flag-'+k,labels[k][0]+' · supplied',[['','No flag supplied'],[flag,label]],selected);
+}
 function labs(p){
+ const supplied=suppliedFlagsFor(p);
  const kind=p.labs.crcl!=null?'crcl':'scr';
  return '<h3>Kidney function</h3><p>Use one source. For the calculated estimate use stable serum creatinine in mg/dL. Never substitute eGFR for creatinine clearance.</p>'+
  '<div class="caseGrid">'+select('kidneySource','Renal input',[['scr','Calculate from creatinine'],['crcl','Enter known CrCl']],kind)+lab('scr',p.labs.scr)+lab('crcl',p.labs.crcl)+'</div>'+
  '<div id="calculation"></div><h3>Additional laboratory results</h3><p>Use the latest values for context. Leave unavailable results blank. These results appear in the review and do not change the exposure curve.</p>'+
  '<div class="caseGrid three">'+Object.keys(labels).slice(2).map(k=>lab(k,p.labs[k])).join('')+'</div>'+
- '<details class="limits" '+(Object.values(p.limits||{}).some(Number.isFinite)?'open':'')+'><summary>Optional lab limits &amp; review flags</summary><p>Enter the reference limits for this fictional lab in the units above. For INR use only an explicitly supplied target interval. Blank limits generate no high or low interpretation. Flag unstable kidney function under Patient details.</p><div class="caseGrid three">'+limitKeys.map(k=>num('limit-'+k,limitLabel(k),p.limits?.[k],[0,LAB_BOUNDS[k==='inrLow'?'inr':k][1]])).join('')+'</div><p id="flagPreview" aria-live="polite"></p></details>'+
+ '<details class="limits" '+(Object.keys(supplied).length||Object.values(p.limits||{}).some(Number.isFinite)?'open':'')+'><summary>Optional lab limits &amp; review flags</summary>'+
+ '<h4>Flags supplied with the case</h4><p>Copy only flags explicitly recorded for these results. Leave the limits blank if none were supplied. Select unstable kidney function under Patient details.</p>'+
+ '<div class="caseGrid three">'+suppliedKeys.map(k=>flagSelect(k,supplied[k])).join('')+'</div>'+
+ '<h4>Numeric limits</h4><p>Use the same units as the results. For INR, use the supplied target limits. If entering a flag and a limit for the same result, check that they agree.</p>'+
+ '<div class="caseGrid three">'+limitKeys.map(k=>num('limit-'+k,limitLabel(k),p.limits?.[k],[0,LAB_BOUNDS[k==='inrLow'?'inr':k][1]])).join('')+'</div>'+
+ '<p id="flagPreview" aria-live="polite"></p></details>'+
  '<h3>Before comparison</h3>'+check('caseCheck','reviewed','I reviewed the fictional conditions, medicine status and allergy list. Unchecked items are absent in this scenario.',p.reconciled)+
  '<p>If the history is incomplete or renal function is unavailable, you can still inspect the record and review the limitations.</p>';
 }
@@ -57,12 +69,13 @@ function formValue(){
  });
  const labs=Object.fromEntries(Object.keys(labels).map(k=>[k,$(k).disabled?null:n(k)]));
  const limits=Object.fromEntries(limitKeys.map(k=>[k,n('limit-'+k)]));
- const labFlags=rangeFlags(labs,limits);
+ const suppliedFlags=Object.fromEntries(suppliedKeys.map(k=>[k,val('flag-'+k)]).filter(([,v])=>v));
+ const labFlags=labFlagsFor({labs,limits,suppliedFlags});
  const conditions=selections('conditionFlag'),allergies=selections('allergyFlag');
  return {age:n('age'),sex:val('sex'),weight:n('weight'),height:n('height'),conditions,allergies,
   otherCondition:conditions.includes('other')?val('otherCondition'):'',otherAllergy:allergies.includes('other')?val('otherAllergy'):'',
   meds,greens:$('caseDiet-greens').checked,reconciled:$('caseCheck-reviewed').checked,
-  labs,limits,labFlags};
+  labs,limits,suppliedFlags,labFlags};
 }
 export function initEditor(apply){
  const dialog=$('caseEditor');
@@ -91,14 +104,18 @@ export function initEditor(apply){
    }
    $('addAgain').hidden=!$('rxRows').childElementCount;
    const p=formValue(),a=evaluateCase(p);
-   const hits=Object.keys(p.labFlags);
-   $('flagPreview').textContent=hits.length?'Outside entered limits · '+hits.map(k=>labels[k][0]).join(', '):'No matched result outside the entered limits. Missing limits remain unassessed.';
-   $('limit-inrLow').setCustomValidity(p.limits.inrLow!=null&&p.limits.inr!=null&&p.limits.inrLow>=p.limits.inr?'The INR lower limit must be below the upper limit.':'');
+   const hits=Object.keys(p.labFlags),errors=flagIssues(p);
+   const message=Object.values(errors).join(' ');
+   $('flagPreview').textContent=message||(hits.length?'Flags · '+hits.map(k=>labels[k][0]+' '+p.labFlags[k]+' ('+flagSource(p,k)+')').join(', '):'No flags identified. Results without limits or supplied flags remain unassessed.');
+   $('flagPreview').classList.toggle('flagError',!!message);
+   for(const k of suppliedKeys)$('flag-'+k).setCustomValidity(errors[k]||'');
+   $('limit-inrLow').setCustomValidity(errors.inrLow||'');
    $('draftStatus').textContent=p.meds.length+' medicine'+(p.meds.length===1?'':'s')+' · '+(a.bmi!=null?'BMI '+a.bmi.toFixed(1):'BMI pending');
    $('calculation').innerHTML='<strong>'+esc(renalSummary(a))+'</strong><span>'+esc(a.clearanceSource)+' · '+esc(anchorSummary(a))+'</span>'+
-    (a.stop?'<p>'+esc(a.stop)+'</p>':'')+'<p>PK presets use 40 for 30–&lt;50, 65 for 50–&lt;80 and 100 for 80–120 mL/min. The selected reference is an approximation.</p>';
+    (a.stop?'<p>'+esc(a.stop)+'</p>':'')+(renalCaveat(a)?'<p class="renalBoundary">'+esc(renalCaveat(a))+'</p>':'')+'<p>PK presets use 40 for 30–&lt;50, 65 for 50–&lt;80 and 100 for 80–120 mL/min. The selected reference is an approximation.</p>';
  }
  function load(p){
+   if(p.labFlags?.scr==='unstable'&&!p.conditions.includes('unstable'))p={...p,conditions:[...p.conditions,'unstable']};
    form.innerHTML=[details(p),medication(p),labs(p)].map((markup,i)=>'<div class="casePage" aria-label="'+names[i]+'">'+markup+'</div>').join('');
    change();page(0);
  }

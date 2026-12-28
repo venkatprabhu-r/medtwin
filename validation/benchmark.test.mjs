@@ -44,18 +44,20 @@ test('Reviewer packet has one card for every case, no patient keys and no answer
  assert.equal((packet.match(/<section/g)||[]).length,51);
  for(const x of cases)assert.equal(packet.split('>'+x.id+'<').length,2);
  assert(!/data-expected|expected|cases\.json|results\.json|<script/i.test(packet));
+ assert.ok(!packet.includes('Review vocabulary')&&!packet.includes('ACTIVE_BLEED'));
+ assert.ok(text('vocabulary.html').includes('ACTIVE_BLEED'));
  assert.equal(text('review-template.csv').trim().split('\n').length,101);
 });
 test('Empty templates cannot pass as adjudication. Parser rejects unknowns, repeats and omissions.',()=>{
  const template=text('review-template.csv').trim();
  assert.throws(()=>parseSheet(template),/blank/);
  // Mechanical parser fixtures only. No simulated responses are saved or used in the study.
- const matrix=template.replace(/,,\r?$/gm,',NONE,NO');
+ const matrix=template.replace(/,,,,\r?$/gm,',NONE,NA,NA,NO');
  const fixture=parseSheet(matrix);
  assert.throws(()=>parseSheet(matrix.replace('NONE','BAD_CODE')),/vocabulary/);
  assert.throws(()=>parseSheet(matrix.replace('NONE','ULCER|ULCER')),/repeats/);
  assert.throws(()=>parseSheet(matrix.split('\n').slice(0,-1).join('\n')),/Every case/);
- const second=parseSheet(matrix.replace('NONE','DISCUSS').replace('NONE,NO','ULCER|NSAID,YES'));
+ const second=parseSheet(matrix.replace('NONE','DISCUSS').replace('NONE,NA,NA,NO','ULCER|NSAID,ROUTINE|MAJOR,CLARIFY|REVIEW,YES'));
  assert.throws(()=>adjudicated(second),/Adjudication required/);
  const diff=disagreements(fixture,second);
  assert.equal(diff.assessed,99);assert.equal(diff.same,98);assert.equal(diff.queue.length,2);

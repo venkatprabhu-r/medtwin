@@ -1,0 +1,19 @@
+.visitPanel{min-width:0;overflow-wrap:anywhere}
+.visitPanel p{font-size:13px;line-height:1.5;color:#c1d2e5}
+.visitActions,.visitTop{display:flex;gap:10px;align-items:end;flex-wrap:wrap;justify-content:flex-start}
+.visitTop{justify-content:space-between;align-items:center}
+.visitActions label{font-size:12px;color:#b4cadc;display:grid;gap:5px;min-width:0}
+.visitActions input{font:inherit;font-size:14px;padding:7px 10px;background:#0e2132;color:#ebf6ff;color-scheme:dark;border:1px solid #42627b;border-radius:7px;min-height:38px;max-width:100%}
+.visitActions button{min-height:38px;font-size:13px}
+#visitNotice:not(:empty){padding:8px 12px;border-left:3px solid var(--accent);background:#1b3346;color:#e6f6f8}
+.visitCard{padding:12px 15px;margin:10px 0;border:1px solid #345069;border-radius:10px;background:#132639}
+.visitCard b,.visitTrends b{color:#8de6d6;font-weight:600}
+.visitCard small,.visitTrends small{font-size:11px;color:#aed0df;letter-spacing:normal;text-transform:none}
+.visitTrends{overflow-x:auto;max-width:100%}
+.visitTrends table{border-collapse:collapse;width:100%;font-size:13px;color:#d9e9fb}
+.visitTrends caption{text-align:left;font-weight:600;font-size:15px;padding:9px 0}
+.visitTrends th,.visitTrends td{border-bottom:1px solid #36516b;vertical-align:top;text-align:left;padding:9px 8px;width:33.33%}
+.visitTrends thead th{background:#163546;color:#9ce6da;white-space:nowrap}
+.visitTrends tbody th{font-size:12px;color:#bed6e9}
+.visitTrends small{display:block;margin-top:2px}
+@media(max-width:520px){.visitActions label{width:100%}.visitTrends table{font-size:12px}.visitTrends th,.visitTrends td{padding:8px 4px}.visitTrends thead th{white-space:normal}}

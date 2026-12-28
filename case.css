@@ -1,3 +1,9 @@
+.limits h4{margin:15px 0 4px;font-size:13px;color:var(--ink)}
+.limits .caseField{min-width:0}
+#flagPreview.flagError,#calculation .renalBoundary,.caseStrip .renalBoundary,.renalCard .renalBoundary,.miniCurve p.adjacentPK{color:#ffd699;line-height:1.45}
+.miniCurve p.adjacentPK{font-size:12px;margin:6px 0}
+.caseStrip>div{min-width:0;flex:1 1 270px}
+.caseLabs dd .labBadge{max-width:100%;overflow-wrap:anywhere;white-space:normal}
 /* Patient record, review and comparison */
 #newRecord{color:#06252d;background:var(--accent);border-color:transparent;font-weight:640}
 #newRecord:hover{background:#a1f2e4}

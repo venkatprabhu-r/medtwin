@@ -1,8 +1,10 @@
 // Educational AF review. Levels are display priorities, never instructions to hold a medicine.
 // The source anchors explain the clinical context. Model boundaries are our own software choices.
-import {evaluateCase, medicines, targets, labels, renalSummary, rangeFlags} from './patient.js';
+import {evaluateCase, medicines, targets, labels, renalSummary, labFlagsFor} from './patient.js';
+import {inducerIds,warfarinInteractionIds} from './case-rules.js';
 
 const refs={
+ pradaxaUK:['Pradaxa · UK SmPC §4.5','https://www.medicines.org.uk/emc/product/4703/smpc'],
  apixaban:['DailyMed · Eliquis', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a454cd24-0c6d-46e8-b1e4-197388606175'],
  dabigatran:['DailyMed · Pradaxa', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=80637981-d5a7-48cb-b7b2-f50807a8ab20'],
  warfarin:['DailyMed · Warfarin sodium', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51e98fb6-ba76-497e-95d8-fe895ef0b7ed'],
@@ -19,7 +21,7 @@ const names=ids=>ids.map(k=>medicines[k]).join(', ');
 export function screen(input,id){
  if(!targets.includes(id))throw new RangeError('Unsupported medication');
  const p=input??{}, l=p.labs??{}, limits=p.limits??{};
- const flags={...p.labFlags,...rangeFlags(l,limits)};
+ const flags=labFlagsFor(p);
  const bounds=k=>{
    const key=k==='inr'&&l.inr<limits.inrLow?'inrLow':k;
    const cut=limits[key];
@@ -89,9 +91,10 @@ export function screen(input,id){
  if(used('other'))add('UNKNOWN_DRUG','hold','blood','Unmapped medicine',
     'A current or possible medicine has no structured interaction check.',
     'Verify the medicine, supplements and timing independently.');
- if(!w&&used('rifampin'))add('DOAC_INDUCER','hold',ap?'liver':'blood','Rifampin interaction',
+ const inducers=inducerIds.filter(used);
+ if(!w&&inducers.length)add('DOAC_INDUCER','hold',ap?'liver':'blood',names(inducers)+' interaction',
     'Induction of '+(ap?'P-gp and CYP3A4':'P-gp')+' can reduce '+id+' exposure.',
-    'Check actual overlap against the label. This combination is outside the simulation.');
+    'Check actual overlap against the label. This combination is outside the simulation.',!ap&&inducers.some(k=>k!=='rifampin')?'pradaxaUK':id);
  if(!w&&used('ketoconazole'))add('DOAC_INHIBITOR','hold',ap?'liver':'kidney_l','Systemic ketoconazole interaction',
     'Inhibition of '+(ap?'P-gp and CYP3A4':'P-gp')+' may raise '+id+' exposure.',
     'Verify the formulation, renal function and interaction guidance. No adjusted curve is available.');
@@ -116,7 +119,7 @@ export function screen(input,id){
  if(w&&p.greens)add('VITAMIN_K','review','liver','Dietary vitamin K change',
     'Increased vitamin K intake may reduce the INR response to warfarin.',
     'Review consistency of intake and the INR trend. The curve cannot predict INR.');
- const cyp=['amiodarone','rifampin','ketoconazole','omeprazole'].filter(used);
+ const cyp=warfarinInteractionIds.filter(used);
  if(w&&cyp.length)add('WARFARIN_CYP','review','liver','Warfarin metabolism',
     names(cyp)+' listed. CYP induction or inhibition may alter warfarin response.',
     'Check individual interactions, recent changes and the timing of INR tests.');

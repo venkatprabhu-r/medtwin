@@ -6,11 +6,23 @@ MedTwin is an offline educational prototype for exploring medication histories, 
 
 ![A fictional case linked to the 3D view](./Safety-3D.png)
 
+## New in version 2
+
+| Try it | What it shows |
+| --- | --- |
+| **New patient → Load example → Apply to twin → Safety & report → Visits** | Save a dated record. Edit the patient, return to Visits and save a second date. Compare medicines, laboratory trends and alert changes. Visits are kept in this tab only. |
+| **Repeated inputs** | Follow up to eight fictional events from -72 to +48 hours. Inspect carryover, a missed event and the effect of changing the earlier kidney preset. The inputs are unitless. |
+| **Explain AI** | Compare the neural forecast with fitted PK and view [synthetic uncertainty and stress tests](./EXPOSURE.md). In a new 18,000-profile test across the nine app configurations, fitted PK had slightly lower mean absolute error (0.5565 vs 0.5637 percentage points). Higher noise and unrelated histories impaired interval coverage. |
+| **Software checks** | Inspect 244 fictional test cases and a separate [comparison with published plasma measurements](./clinical/REFERENCE-PK.md). The early-scaled curves overpredicted on average. No patient-level neural validation or treatment ranking is claimed. |
+| **Study views** | Try [text review](https://venkatprabhu-r.github.io/medtwin/?arm=text) or [the same review with 3D anatomy](https://venkatprabhu-r.github.io/medtwin/?arm=3d). Use a fictional case, enter the supplied details, select Apply & compare and choose the assigned drug. |
+
+[3D study view](./Pilot-3d.png) · [Visits](./Follow-up.png) · [Repeated inputs](./Repeated-inputs.png) · [Prediction intervals](./Intervals.png) · [External evaluation protocol](./EXTERNAL-VALIDATION.md)
+
 ## Review, explain and evaluate
 
 - **Safety & report → Case alerts** links [selected medication, condition, diet and lab checks](./SAFETY-EVIDENCE.md) to their sources. Open an organ link to inspect that region in 3D. Download a printable HTML comparison for a fictional case. The comparison always uses reference PK. It can differ from the original demo with simulated history enabled.
 - **Explain AI** lets you choose a simulated prior exposure and inspect how each of four inputs changed a 24 or 48 h forecast. In **Clinical studies**, supported examples have a separate [explanation of the fitted estimate](./clinical/EXPLAIN.md).
-- **Software checks** reproduces the [100-case benchmark](./validation/README.md). All 100 alert sets matched the expected specification across 3,100 decisions. These checks measure software behaviour only. The [reviewer packet](./validation/reviewer.html), [blank sheet](./validation/review-template.csv) and [crossover study plan](./validation/CROSSOVER.md) prepare for independent evaluation. No pharmacist results have been collected.
+- **Software checks** includes the [original benchmark and supplementary challenge](./validation/README.md). All 100 original and 144 multi-medicine alert sets matched the specification. A browser replay verified 769 actionable alerts through the actual form. No independent pharmacist results have been collected. The [three-arm feasibility protocol](./validation/CROSSOVER.md) uses 300 unfilled tasks for rehearsal. Give reference reviewers only the [free-response packet](./validation/reviewer.html) until responses are locked. Keep the [coding guide](./validation/vocabulary.html) separate.
 - The [manuscript draft](./research/Manuscript.md) describes the methods, limitations and proposed study. The exposure experiment uses synthetic data. Real-data studies run separately.
 
 [Safety review](./Safety-Review.png) · [Exposure explanation](./Exposure-AI.png) · [Study explanation](./Study-Explanation.png) · [Benchmark](./Software-Checks.png) · [Kidney view](./Patient-3D.png)
@@ -25,7 +37,7 @@ On GitHub, choose **Code → Download ZIP** and extract it. The GitHub file prev
 
 1. Select **New patient → Load example**. The example is a fictional 72-year-old woman. Review demographics, current conditions, prior stroke or ulcer history and allergies. Alternatively, start blank or choose **Edit demo** to copy the original teaching case. Edit demo supplies assumed body measurements of 74 kg and 174 cm.
 2. Under **Medicines**, use **Add medicine** for each current, completed or uncertain exposure. You can enter the dose, schedule, last use and observed response. Choose a structured medicine for screening. The notes are displayed verbatim as text and never used to infer doses or timing.
-3. Under **Lab results**, enter stable serum creatinine in mg/dL or a known creatinine clearance in mL/min. The example gives a Cockcroft–Gault estimate of 44.2 mL/min, mapped to the 40 mL/min teaching curve. The 65 and 100 mL/min presets cover the other supported bands. See the [calculation and review rules](./CASE-EVIDENCE.md). INR, haemoglobin, platelets, ALT, AST and bilirubin are recorded for human review. Supply limits or targets for numeric flags. A missing flag cannot establish normality.
+3. Under **Lab results**, enter stable serum creatinine in mg/dL or a known creatinine clearance in mL/min. The example gives a Cockcroft–Gault estimate of 44.2 mL/min, mapped to the 40 mL/min teaching curve. The 65 and 100 mL/min presets cover the other supported bands. See the [calculation and review rules](./CASE-EVIDENCE.md). INR, haemoglobin, platelets, ALT, AST and bilirubin are recorded for human review. Supply limits or targets for numeric flags, or record an explicitly supplied low, high or outside-range interpretation. Never infer a missing target. The report distinguishes both sources. The application compares exact cutoffs and displays adjacent curves near renal boundaries. A missing flag cannot establish normality.
 4. Confirm the fictional history if complete. **Apply & compare** opens apixaban, dabigatran and warfarin side by side. Each supported option has its own curve, precautions and source label. **Explore** selects it in 3D. Select **Give to twin**, then **Organs** or **Review**. **Trial summary** relates the case to each anatomical view.
 5. For a reproducible comparison, mark the current ibuprofen course as completed and check the changed overlap prompt. Mark an apixaban allergy to pause just that scenario. Mark active bleeding to pause all three. A pause is a software limitation, never an instruction to stop a medicine.
 6. **Edit patient** revises the record. **Clear case** restores the original demo. Reloading also resets the case. Case entries stay in memory. The app has no accounts or analytics. When using the hosted version, GitHub serves the static files. Do not enter identifiable information. Intentional CSV downloads contain simulated fractions, the medicine, the renal reference preset and selected scenario flags. Keep exports and private screenshots out of Git.
@@ -93,7 +105,7 @@ The history-fitted PK and neural methods performed similarly under the simulatio
 
 ### Visual and clinical limits
 
-The model is a generic adult atlas. The animation gives equal screen time to camera chapters covering 0–0.5, 0.5–1, 1–8 and 8–48 hours. Those boundaries are presentation choices. Underlying absorption and removal overlap. Particle strength reflects pending input, absorption rate, systemic share relative to peak or total removal rate depending on the chapter. Gold symbols and moving particles are schematic. The target view has no molecular structure, affinity or occupancy calculation. The body does not simulate perfusion, tissue partitioning, repeated dosing, genetically determined effects, injury or clot formation.
+The model is a generic adult atlas. The animation gives equal screen time to camera chapters covering 0–0.5, 0.5–1, 1–8 and 8–48 hours. Those boundaries are presentation choices. Underlying absorption and removal overlap. Particle strength reflects pending input, absorption rate, systemic share relative to peak or total removal rate depending on the chapter. Gold symbols and moving particles are schematic. The target view has no molecular structure, affinity or occupancy calculation. The main 3D journey shows a single input. The separate repeated-input timeline uses linear superposition. The body does not simulate perfusion, tissue partitioning, a prescribed regimen, genetically determined effects, injury or clot formation.
 
 Current ibuprofen and ulcer history trigger bleeding review. Dietary changes inform the warfarin discussion. Active GI bleeding requires urgent assessment. Mechanical valves, advanced liver disease and unknown renal function are outside the comparison. These exclusions are limits of the prototype and do not imply that every drug is contraindicated for every excluded situation.
 
@@ -114,6 +126,8 @@ npm ci
 npm run benchmark
 npm run build
 npm test
+npx playwright install chromium
+npm run test:browser
 ```
 
 For the real-data models, see [reproduction instructions](./clinical/Study-Report.md#reproduction). Their fitted parameters and aggregate results are included. The HTML and automated JavaScript tests work without downloading private or public patient records.

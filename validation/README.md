@@ -35,32 +35,53 @@ All 100 actionable code sets matched. Across 3,100 case-by-code decisions, sensi
 
 **Counting.** The unit is one case and one prespecified rule code. Reported totals pool decision counts before computing sensitivity TP/(TP+FN), specificity TN/(TN+FP), precision TP/(TP+FP), and F1 2TP/(2TP+FP+FN). An undefined denominator returns null. A lower-priority active-bleeding detection counts as a detected code but a missed urgent alert. Extra out-of-vocabulary actions, repeated codes and wrong levels are listed separately and fail the acceptance test. A software pause in this prototype never instructs someone to change a medicine.
 
+## Supplementary multiple-exposure checks
+
+The [supplementary set](./challenge.json) adds 144 fictional records in 24 related scenario families with six variants each. Each medicine appears in 48 records. Every record includes at least four listed medicines with at least two current. The set combines completed courses, uncertain exposures, missing information, multiple lab flags, antiplatelet or anti-inflammatory drugs, anticoagulant overlap and interaction challenges. The inducer cases include rifampin, carbamazepine, phenytoin and St John's wort. Every tracked code has at least six positive examples. The [generator](./challenge-fixtures.mjs) writes explicit expected code lists independently of the engine.
+
+All 144 code sets matched the frozen [software specification](./challenge-results.json). Of 4,464 code decisions, 648 were expected positive and 3,816 expected negative. All 18 expected urgent alerts appeared. These cases deliberately concentrate difficult combinations. Variants within a family share an expectation, so these records do not represent 144 independent clinical examples. A drug list indicates test inputs only. No regimen is endorsed. The 100-case reference review and crossover rehearsal remain separate.
+
 ## Reproduce with Node 24
 
-From the project root, run these commands to rebuild the synthetic inputs and blank packet, evaluate the current engine and run the benchmark tests.
+From the project root, the first commands regenerate versioned synthetic cases, blank materials and aggregate acceptance results. Skip regeneration if you only want to test the released snapshots.
 
 ```sh
 node validation/fixtures.mjs
 node validation/packet.mjs
 node validation/evaluate.mjs
-node --test validation/benchmark.test.mjs
+node validation/challenge-fixtures.mjs
+node validation/challenge-evaluate.mjs
+node --test validation/benchmark.test.mjs validation/challenge.test.mjs validation/allocate.test.mjs validation/pilot.test.mjs
 ```
 
-The evaluation script overwrites the aggregate software results and exits unsuccessfully for discrepancies. Preserve the original outputs for comparison before modifying the software. An intentional change of cases or scoring rules should receive a new version, digest and analysis plan before rerunning. The benchmark includes no training and performs no network calls.
+Preserve the original outputs for comparison before modifying the software. An intentional change to cases, labels or analysis should receive a new version, digest and protocol before rerunning. The benchmark does not train a model or perform network calls.
 
-## Proposed blinded pharmacist exercise
+## Independent reference review
 
-1. Finalise the study protocol with the relevant supervisor and check institutional requirements before enrolling anyone. Prespecify endpoints, what counts as an urgent concern, permissible reference resources, unresolved labels and how the vocabulary will be judged. Use fictional material only.
-2. Give each independent pharmacist only [reviewer.html](./reviewer.html) and a separate copy of [review-template.csv](./review-template.csv). Keep the rest of the project, the engine, this document and each other's responses hidden during first review. Browser print settings should use A4 portrait at 100% scale with browser headers and footers off. The packet contains one cover sheet and two cases per subsequent sheet. The reviewers see the proposed medicine and laboratory context, so blinding applies to the software output and reference answers only.
-3. Reviewers first record concerns in their own words away from the structured response file. Then they map concerns to the supplied vocabulary. A checklist may cue reviewers and the packet cannot establish the rate of naturally occurring hazards. Capture concerns outside the vocabulary separately and report them alongside agreement. The app must have no role in resolving the human reference labels.
-4. In `codes`, enter one or more exact uppercase codes separated by a vertical bar, `NONE` for no listed concern, or `DISCUSS` if unresolved. In `outside_scope`, enter `YES` or `NO`. Keep every ID, proposed medicine and version token unchanged. Use plain comma-separated UTF-8. Do not include names, contact details or patient information. Keep responses and research notes outside the project, shared archives and version control.
-5. Compare the two responses using the first command below. A third independent pharmacist or prespecified consensus procedure should address discrepancies, uncertainties and all out-of-vocabulary findings. Agree on a separate consensus copy of the template and lock it before seeing engine predictions. Then use the second command.
+1. Use the public 100-case materials to rehearse the logistics. Their answer sets are public and unsuitable for a blinded external evaluation. Obtain the required institutional determinations and finalise the protocol before recruiting anyone. Use fictional records only.
+2. Give at least two independent reference pharmacists only [reviewer.html](./reviewer.html), separately. It includes one cover and 50 sheets with two cases each. Print on A4 at 100% without browser headers or footers. Keep software predictions, study expectations, other reviewers' answers, coding forms and the vocabulary hidden until all initial narratives are locked.
+3. Each pharmacist records concerns, urgency, actions and rationale independently in their own words. Keep original responses private. Include issues beyond the scope of the software. Lock the narratives before introducing codes.
+4. Have trained coders map the locked narratives using the [separate vocabulary](./vocabulary.html) and a fresh [blank coding sheet](./review-template.csv) per review. Document uncertainty without silently imputing recommendations. Use the first command below to compare the coded sheets.
+5. A separate adjudicator should address code, severity and action differences, unresolved concerns and anything outside the vocabulary. Preserve the rationale. Lock a consensus file before software comparisons. The second command compares the program with the adjudicated in-scope reference.
 
 ```sh
 node validation/score.mjs compare ../review-A.csv ../review-B.csv
 node validation/score.mjs adjudicated ../consensus.csv
 ```
 
-The first command only compares the submitted response sets. It reports exact agreement among jointly resolved cases and a reconciliation queue. The second command requires all 100 decisions and no `DISCUSS` entries. It prints JSON to the console and leaves the software benchmark file unchanged. It treats each selected code as present, uses the fixed software vocabulary for priority and returns IDs flagged outside scope. It cannot verify credentials, independence, true urgency or the adequacy of adjudication. Scores capture agreement with supplied labels in the limited vocabulary. A separate blinded external case set would be needed for generalisation.
+The comparison reports exact code-set agreement and a queue for discussion, including disagreements on severity and action. The adjudicated command counts urgent concerns using supplied consensus severity. Software level mismatches still check the internal display specification. The program cannot establish credentials, independence, adequacy of adjudication or action quality. Both commands write results only to the console. Keep response files, notes and any redirected output outside the repository, archives and shared screenshots.
 
-**Comparison with conventional review.** This packet alone cannot show that using the app improves review. A further study could use a separate group of pharmacists, randomly assign disjoint case sets to usual review and app-assisted review, counterbalance order and prevent repeated exposure to a case. Use a locked independent reference, log elapsed review time, false alarms and missed urgent issues, account for reviewer and case clustering, and plan sample size before collecting any responses. Do not reuse the same pharmacists who established the reference for the assisted evaluation.
+## Coding rules
+
+Keep each ID, medicine and case version unchanged. Use UTF-8 comma-separated values. Do not include identifiers, free text or clinical narratives in these fields. Store any outside-vocabulary descriptions separately. Establish the severity and action definitions with the study team before use. These categories code fictional reviewer findings and provide no treatment instructions.
+
+| Field | Entry |
+| --- | --- |
+| codes | Distinct uppercase concern codes separated by a vertical bar. Use NONE if there is no listed concern or DISCUSS for unresolved reference review only. |
+| severity | One category per listed concern, in the same order. URGENT indicates immediate concern, MAJOR a significant concern without immediate urgency, and ROUTINE a lower priority review item. |
+| action | One primary action per concern in the same order. ESCALATE means seek another assessment, CLARIFY means verify missing or uncertain details, MONITOR means plan a follow-up check, REVIEW means reassess the regimen, and OTHER preserves a different action documented in the narrative. |
+| outside_scope | YES if any additional concern cannot be coded. Otherwise NO. |
+
+Enter NA in both severity and action for NONE or DISCUSS. A two-code entry requires two severity values and two action values, each list separated by a vertical bar. Resolve DISCUSS before adjudicated scoring. Keep empty cells for truly uncollected data only. The consensus reference requires complete responses for every case.
+
+The [three-arm protocol](./CROSSOVER.md) uses a separate team and sheet format for comparing conventional, text-assisted and 3D-assisted review. Its [scorer](./pilot.mjs) uses the consensus file alongside the completed task master.

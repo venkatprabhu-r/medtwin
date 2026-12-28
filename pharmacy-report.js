@@ -1,5 +1,6 @@
+import {visitReport} from './visits.js';
 import {screen} from './safety.js';
-import {anchorSummary,renalSummary,labels,medicines,conditions,statusNames,targets} from './patient.js';
+import {flagSource,renalCaveat,anchorSummary,renalSummary,labels,medicines,conditions,statusNames,targets} from './patient.js';
 import {esc} from './case-view.js';
 import {simulate,pct} from './pk.js';
 export const organName={blood:'Circulation',heart:'Heart',kidney_l:'Kidneys',liver:'Liver',brain:'Brain',stomach:'GI tract'};
@@ -37,15 +38,15 @@ export function reportMarkup(c){
  '<p><b>Conditions</b> &nbsp; '+listing(p.conditions,conditions,p.otherCondition)+'<br><b>Allergies</b> &nbsp; '+listing(p.allergies,medicines,p.otherAllergy)+'<br><b>History</b> &nbsp; '+(p.reconciled?'Marked reviewed':'Incomplete')+' · '+(p.greens?'Vitamin K intake increased':'No vitamin K increase entered')+'</p>';
  const urgent=findings.filter(x=>x.level==='urgent').map(x=>'<div class="prurgent">'+esc(x.title)+' · '+esc(x.action)+'</div>').join('');
  const meds=section('Medication history',p.meds.length?table(['Medicine','Use','Recorded regimen','Last taken','Response or reason stopped'],p.meds.map(m=>[esc(m.id==='other'?m.name:medicines[m.id]),esc(statusNames[m.status]),show(m.regimen,'—'),show(m.end,'—'),show(m.reason,'—')])):'<p>No medicines entered.</p>');
- const labs=section('Lab review',table(['Measure','Recorded value','Entered limit','Flag'],Object.keys(labels).filter(k=>!(k==='crcl'&&p.labs.scr!=null)&&!(k==='scr'&&p.labs.crcl!=null)).map(k=>[
-   labels[k][0],p.labs[k]==null?'Not entered':units(esc(p.labs[k]),k),limits(p,k),esc(p.labFlags?.[k]||'—')]))+
-   '<p class="prfine">Flags use supplied limits, where available. A blank flag gives no assurance of a normal result. Review lab dates, reference ranges and trends separately.</p>');
+ const labs=section('Lab review',table(['Measure','Recorded value','Entered limit','Flag','Origin'],Object.keys(labels).filter(k=>!(k==='crcl'&&p.labs.scr!=null)&&!(k==='scr'&&p.labs.crcl!=null)).map(k=>[
+   labels[k][0],p.labs[k]==null?'Not entered':units(esc(p.labs[k]),k),limits(p,k),esc(p.labFlags?.[k]||'—'),esc(flagSource(p,k)||'—')]))+
+   '<p class="prfine">Flags use the supplied interpretation or entered limits. A blank flag gives no assurance of a normal result. Review lab dates, reference ranges and trends separately.</p>');
  const curves=section('Independent medication examples',table(['Medicine','Simulation status','At 24 h','At 48 h'],targets.map(id=>{
    const r=simulate(id,c);
    return [medicines[id],esc(r.stop||anchorSummary(a)),...([24,48].map(t=>r.stop?'—':pct(r.sample(t).body)))];
- }))+'<p class="prfine">Reference PK only. Fractions in the body exclude synthetic prior exposure and can differ from the demo’s AI curve. They do not measure benefit or bleeding risk. A pause is a software boundary.</p>');
+ }))+'<p class="prfine">Reference PK only. Fractions in the body exclude synthetic prior exposure and can differ from the demo’s AI curve. They do not measure benefit or bleeding risk. A pause is a software boundary. '+esc(renalCaveat(a)||'')+'</p>');
  const alerts=section('Findings and sources',findings.map(x=>'<article><h3>'+levelName[x.level]+' · '+esc(x.title)+'</h3><div class="prsub">'+esc(x.drugs.join(' / '))+' · '+esc(organName[x.organ])+'</div><p>'+esc(x.reason)+' '+esc(x.action)+'</p><div class="prfine">'+[...x.sources].map(([url,source])=>links(url,source)).join(' &nbsp; ' )+'</div></article>').join('')||'<p>No checks triggered. This screen covers only a limited list of conditions and medicines.</p>');
- return '<div class="pr">'+context+urgent+meds+labs+curves+alerts+'<p class="prfoot">Fictional exercise · All medicines and comorbidities require independent review. No comprehensive contraindication check, individual clinical prognosis or recommendation is provided.</p></div>';
+ return '<div class="pr">'+context+urgent+meds+labs+curves+visitReport(c)+alerts+'<p class="prfoot">Fictional exercise · All medicines and comorbidities require independent review. No comprehensive contraindication check, individual clinical prognosis or recommendation is provided.</p></div>';
 }
 export const reportCSS=`
 .pr{font:14px/1.4 Arial,sans-serif;color:#193342;background:white;max-width:860px;margin:auto;padding:30px;overflow-wrap:anywhere}

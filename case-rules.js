@@ -22,8 +22,11 @@ export const MEDICINES = [
   ['ibuprofen', 'Ibuprofen'], ['naproxen', 'Naproxen'],
   ['amiodarone', 'Amiodarone'], ['ketoconazole', 'Ketoconazole (systemic)'],
   ['rifampin', 'Rifampin (rifampicin)'], ['omeprazole', 'Omeprazole'],
-  ['other', 'Other medicine']
+  ['carbamazepine', 'Carbamazepine'], ['phenytoin', 'Phenytoin'],
+  ['stjohnswort', 'St John’s wort'], ['other', 'Other medicine']
 ];
+export const inducerIds = ['rifampin','carbamazepine','phenytoin','stjohnswort'];
+export const warfarinInteractionIds = ['amiodarone',...inducerIds,'ketoconazole','omeprazole'];
 // Input plausibility limits for this software only. Never clinical reference ranges.
 export const LAB_BOUNDS = {
   scr:[0.01,50], crcl:[0,500], inr:[0.01,100], hgb:[0.1,30],
@@ -37,6 +40,32 @@ const list = entries => entries.map(id=>labels.get(id)).join(', ');
 const status = new Set(['current','past','uncertain']);
 const asArray = x => Array.isArray(x) ? x : [];
 
+// Only called with bounded positive weight, height and creatinine. Their
+// canonical decimal strings have no exponent within the input bounds.
+function decimalParts(value) {
+  const [whole,frac=''] = String(value).split('.');
+  return [BigInt(whole+frac),10n**BigInt(frac.length)];
+}
+// Keep decimal products and quotients exact until the final conversion.
+// If a nonzero remainder would vanish in a Number, retain the correct side
+// of the integer cutoff. Never round to the one-decimal display for a gate.
+function decimalRatio(n,d) {
+  const floor=Number(n/d), rem=n%d;
+  if (rem===0n) return floor;
+  const ratio=floor+Number(rem)/Number(d);
+  if (ratio===floor) return floor+floor*Number.EPSILON;
+  if (ratio===floor+1) return ratio-ratio*Number.EPSILON;
+  return ratio;
+}
+function estimatedCrCl(p,scr) {
+  const [w,ws]=decimalParts(p.weight),[s,ss]=decimalParts(scr);
+  const factor=p.sex==='female'?85n:100n;
+  return decimalRatio(BigInt(140-p.age)*w*factor*ss,7200n*s*ws);
+}
+function bodyMassIndex(p) {
+  const [w,ws]=decimalParts(p.weight),[h,hs]=decimalParts(p.height);
+  return decimalRatio(10000n*w*hs*hs,ws*h*h);
+}
 export function assess(input) {
   const p = input ?? {};
   const l = p.labs ?? {};
@@ -47,7 +76,7 @@ export function assess(input) {
   const ageOK = Number.isInteger(p.age) && bounded(p.age,18,120);
   const sexOK = ['female','male'].includes(p.sex);
   const sizeOK = bounded(p.weight,20,300) && bounded(p.height,100,250);
-  const bmi = sizeOK ? p.weight / ((p.height/100)**2) : null;
+  const bmi = sizeOK ? bodyMassIndex(p) : null;
   const labsOK = l && typeof l==='object' && !Array.isArray(l) &&
     Object.entries(LAB_BOUNDS).every(([k,range])=>l[k]==null || bounded(l[k],...range));
 
@@ -85,7 +114,7 @@ export function assess(input) {
     } else if (p.weight>120 || bmi>40) {
       issues.push('The entered weight or BMI needs a separate weight assessment. The simple estimator is unavailable. Use a verified CrCl.');
     } else {
-      clearance = (140-p.age)*p.weight*(p.sex==='female' ? 0.85 : 1)/(72*l.scr);
+      clearance = estimatedCrCl(p,l.scr);
       clearanceSource = 'Cockcroft–Gault estimate';
     }
     if (clearance!=null) {
@@ -115,7 +144,8 @@ export function assess(input) {
     const exclusions = [], notes = [];
     if (allergy(id)) exclusions.push(labels.get(id)+' allergy recorded. This simulation is paused.');
     if (id!=='warfarin') {
-      if (used('rifampin')) exclusions.push('Rifampin can lower '+id+' exposure. This interaction is outside the simulation.');
+      const inducers=inducerIds.filter(used);
+      if (inducers.length) exclusions.push(list(inducers)+' may reduce '+id+' exposure. This interaction is outside the simulation.');
       if (used('ketoconazole')) exclusions.push('Systemic ketoconazole can increase '+id+' exposure. Review the interaction separately.');
     }
     if (id==='apixaban') {
@@ -129,7 +159,7 @@ export function assess(input) {
     } else {
       notes.push(labsOK && l.inr!=null ? 'Recorded INR needs timing, indication and trend review. This curve cannot predict INR.' : 'INR is unavailable. Warfarin requires INR monitoring.');
       if (p.greens===true) notes.push('Increased vitamin K intake can lower the INR response. Check diet changes.');
-      const cyp = ['amiodarone','rifampin','ketoconazole','omeprazole'].filter(used);
+      const cyp = warfarinInteractionIds.filter(used);
       if (cyp.length) notes.push(list(cyp)+' may change the warfarin response. Review CYP interactions and INR monitoring.');
     }
     const reason = stop || exclusions[0] || '';

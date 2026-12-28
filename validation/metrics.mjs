@@ -17,12 +17,12 @@ function rates(row){
  return {...row,sensitivity:divide(tp,tp+fn),specificity:divide(tn,tn+fp),precision:divide(tp,tp+fp),f1:divide(2*tp,2*tp+fp+fn)};
 }
 
-export function measure(truth,prediction){
+export function measure(truth,prediction,sample=cases,hash=fixtureHash,referenceSeverity=null){
  const total=counts(),perCode=Object.fromEntries(codes.map(key=>[key,counts()]));
  const perDrug=Object.fromEntries(targets.map(key=>[key,{caseCount:0,...counts()}]));
  const discrepancies=[],severity=[],unlisted=[],duplicates=[];
  let exactCaseMatches=0,criticalExpected=0,missedCritical=0;
- for(const item of cases){
+ for(const item of sample){
     const {id,medicine}=item;
     const reference=truth.get(id),returned=prediction.get(id);
     assert.ok(reference&&returned,'Missing '+id);
@@ -43,7 +43,7 @@ export function measure(truth,prediction){
        total[key]++;perCode[code][key]++;perDrug[medicine][key]++;
        if(key==='fn')missing.push(code);
        if(key==='fp')extra.push(code);
-       if(yes&&definitions[code][0]==='urgent'){
+       if(yes&&(referenceSeverity?referenceSeverity.get(id).severity.get(code)==='URGENT':definitions[code][0]==='urgent')){
          criticalExpected++;
          if(out.get(code)!=='urgent')missedCritical++;
        }
@@ -51,11 +51,11 @@ export function measure(truth,prediction){
     if(missing.length||extra.length)discrepancies.push({id,medicine,missing,extra});
     else exactCaseMatches++;
  }
- const comparisons=cases.length;
+ const comparisons=sample.length;
  const decisions=comparisons*codes.length;
  assert.equal(total.tp+total.fn+total.fp+total.tn,decisions);
  return {
-    fixtureHash,caseCount:cases.length,comparisons,ruleCount:codes.length,decisions,
+    fixtureHash:hash,caseCount:sample.length,comparisons,ruleCount:codes.length,decisions,
     totals:{...rates(total),criticalExpected,missedCritical},
     exactCaseMatches,levelMismatches:severity,unlisted,duplicates,discrepancies,
     byRule:codes.map(code=>({code,level:definitions[code][0],...rates(perCode[code])})),

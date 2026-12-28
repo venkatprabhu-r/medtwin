@@ -1,4 +1,5 @@
 import {screen} from './safety.js';
+import {arm,startPilot} from './pilot.js';
 import {reviewLab,organWarnings} from './review-lab.js';
 import {makeViewer,names} from './scene.js';
 import {simulate,stageTime,toStage,indication,organEffects,routeState,pct,factor} from './pk.js';
@@ -257,9 +258,12 @@ function discardViews(){
  for(const id of ['report','comparison','organGrid','reviewText','stopExtra'])$(id).replaceChildren();
  $('caseRecord').replaceChildren();
 }
+let pilotReview,pilotNew,newPatient=true;
 function applyCase(patient,compare){
+ if(arm){currentCase=toScenario(patient);pilotReview(currentCase,pilotNew);return}
  discardViews();
- currentCase=toScenario(patient);
+ const visits=newPatient?[]:(currentCase?.visits??[]);
+ currentCase={...toScenario(patient),visits};
  document.querySelector('.profile').scrollTop=0;
  displayPatient(currentCase);
  selectDrug(drug.id);
@@ -278,7 +282,9 @@ function showLab(id=drug.id){
 }
 $('openLab').onclick=()=>showLab();
 const openRecord=initEditor(applyCase);
+for(const k of ['caseExample','caseBlank'])$(k).addEventListener('click',()=>{newPatient=true});
 function editRecord(fresh=false){
+ newPatient=fresh||!currentCase;
  if(playing)togglePlay();
  openRecord(fresh?null:currentCase?.patient??demoRecord());
 }
@@ -392,12 +398,26 @@ const studyMode=setupStudies({
  guide(){dialog(false)}
 });
 async function boot(){
+ if(arm){
+   pilotReview=startPilot({
+     newCase(){pilotNew=true;openRecord(null)},
+     edit(){pilotNew=false;openRecord(currentCase.patient)},
+     focus(item){focusedFinding=item;inspect(item.organ)},
+     reset(id){selectDrug(id);viewer?.invalidate?.()},
+     unavailable:()=>still
+   });
+   if(arm==='text')return;
+ }
  selectDrug(data[0].id);
  try{
    viewer=await makeViewer(ui);$('loading').hidden=true;
  }catch(err){
    console.warn('3D renderer unavailable',err);viewer=fallback();
  }
- sync();if(location.hash==='#studies'&&!studyMode.active)studyMode.open();requestAnimationFrame(loop);
+ if(arm==='3d'){
+   $('pilotNew').disabled=false;
+   if(still)$('pilotStatus').textContent='Interactive 3D unavailable. Stop and report the deviation to the coordinator.';
+ }
+ sync();if(!arm&&location.hash==='#studies'&&!studyMode.active)studyMode.open();requestAnimationFrame(loop);
 }
 boot();
